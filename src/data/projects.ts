@@ -26,6 +26,45 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'showing',
+    image: '/projetos/showing',
+    cover: 'screenshot',
+    initials: 'SH',
+    repo: null,
+    cardTag: 'Next.js · TypeScript · Strands Agents · PostgreSQL',
+    tags: ['Next.js', 'TypeScript', 'Strands Agents', 'Prisma', 'PostgreSQL', 'Tailwind CSS', 'shadcn/ui', 'Auth.js'],
+    pt: {
+      name: 'Showing',
+      subtitle: 'Página de Imóvel com Atendente de IA',
+      desc: 'Página exclusiva para cada imóvel com um atendente de IA que tira dúvidas, qualifica o comprador e agenda a visita.',
+      intro:
+        'POC para corretores de imóveis: o corretor cadastra o imóvel, a plataforma gera uma página pública exclusiva e um atendente de IA conversa com o comprador numa bolha de chat, qualifica o interessado e agenda a visita. O corretor recebe o resumo por e-mail e acompanha tudo num painel. Desenhada para validar, com corretores de Blumenau, se o fluxo gera visitas agendadas.',
+      points: [
+        'Atendente que responde somente com a ficha do imóvel: o que não está nela é transferido ao corretor, sem inventar preço ou condição, sem negociar e só agendando em horários reais da agenda.',
+        'Agente com Strands Agents SDK (tools validadas com Zod e streaming), criado a cada requisição com o histórico carregado do banco, sem estado em memória.',
+        'LGPD desde o início: o consentimento do comprador é gravado pelo servidor, nunca pelo modelo; os dados pessoais só aparecem para o corretor dono do imóvel e as conversas são anonimizadas após o prazo de guarda.',
+        'Página pública renderizada no servidor, com metadados, dados estruturados (JSON-LD) e imagens otimizadas; a bolha de chat carrega depois, sem afetar desempenho nem SEO.',
+        'Painel do corretor com métricas, visitas, conversas e clientes, e painel de administração com o gasto de IA por tipo e por corretor.',
+        'Next.js (App Router) + TypeScript estrito, Prisma sobre PostgreSQL, Auth.js com link mágico por e-mail, Tailwind e shadcn/ui.',
+      ],
+    },
+    en: {
+      name: 'Showing',
+      subtitle: 'Property Page with an AI Assistant',
+      desc: 'A dedicated page for each property, with an AI assistant that answers questions, qualifies the buyer, and books the viewing.',
+      intro:
+        'A proof of concept for real estate agents: the agent registers a property, the platform generates an exclusive public page, and an AI assistant chats with the buyer in a chat bubble, qualifies the lead, and books the viewing. The agent gets a summary by email and follows everything in a dashboard. Designed to validate, with agents in Blumenau, whether the flow turns into scheduled viewings.',
+      points: [
+        "An assistant that answers only from the property's data sheet: anything missing is handed off to the agent, with no invented prices or terms, no price negotiation, and bookings only in real calendar slots.",
+        'Agent built with the Strands Agents SDK (Zod-validated tools and streaming), created per request with history loaded from the database, with no in-memory state.',
+        'Privacy (LGPD) from day one: buyer consent is recorded by the server, never by the model; personal data is visible only to the property owner and conversations are anonymized after the retention period.',
+        'Server-rendered public page with metadata, structured data (JSON-LD), and optimized images; the chat bubble loads afterwards, without affecting performance or SEO.',
+        'Agent dashboard with metrics, viewings, conversations, and clients, plus an admin dashboard with AI spend by type and by agent.',
+        'Next.js (App Router) + strict TypeScript, Prisma on PostgreSQL, Auth.js with email magic links, Tailwind and shadcn/ui.',
+      ],
+    },
+  },
+  {
     slug: 'cobracerta',
     image: '/projetos/cobracerta',
     cover: 'diagram',
