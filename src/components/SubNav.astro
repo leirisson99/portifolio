@@ -6,6 +6,7 @@ const en = lang === 'en';
 const T = (pt: string, e: string) => (en ? e : pt);
 const h = homePath(lang);
 ---
+<a class="skip-link" href="#main">{T('Pular para o conteúdo', 'Skip to content')}</a>
 <nav id="nav" class="scrolled" aria-label={T('Navegação principal', 'Main navigation')}>
   <a class="logo" href={h}>LEIRISSON<span>.</span>SOUZA</a>
   <ul class="nav-links">

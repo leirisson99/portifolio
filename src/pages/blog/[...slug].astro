@@ -36,7 +36,7 @@ const articleLd = {
   jsonLd={[personLd('pt'), articleLd, breadcrumbLd([['Início', '/'], ['Blog', '/blog/'], [post.data.title, path]])]}
 >
   <SubNav lang="pt" />
-  <main class="page">
+  <main id="main" class="page">
     <article class="wrap page-narrow">
       <div class="crumbs"><a href="/">Início</a> / <a href="/blog/">Blog</a></div>
       <h1 style="font-size:clamp(30px,4.6vw,54px);text-transform:none;letter-spacing:-.03em;line-height:1.08">{post.data.title}</h1>

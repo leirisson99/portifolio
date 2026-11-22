@@ -1,0 +1,7 @@
+---
+import * as si from 'simple-icons';
+const { slug, size = 16 } = Astro.props as { slug: string; size?: number };
+const key = 'si' + slug[0].toUpperCase() + slug.slice(1);
+const icon = (si as Record<string, { path: string }>)[key];
+---
+{icon && <svg class="pill-icon" aria-hidden="true" viewBox="0 0 24 24" width={size} height={size}><path fill="currentColor" d={icon.path} /></svg>}

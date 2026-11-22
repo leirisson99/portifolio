@@ -11,7 +11,7 @@ export interface ProjectText {
 
 export interface Project {
   slug: string;
-  /** Caminho em /public; null = placeholder */
+  /** Caminho-base em /public sem sufixo (gera -800.webp/-1600.webp); null = placeholder */
   image: string | null;
   initials: string;
   repo: string | null;
@@ -97,7 +97,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'sgi',
-    image: '/projetos/sgi-web.jpg',
+    image: '/projetos/sgi',
     initials: 'SG',
     repo: 'https://github.com/leirisson/sistema-de-documentacao',
     cardTag: 'Node.js · Fastify · Prisma · PostgreSQL',
@@ -203,7 +203,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'barberxp',
-    image: '/projetos/barberxp-web.jpg',
+    image: '/projetos/barberxp',
     initials: 'BX',
     repo: null,
     cardTag: 'Fastify · Next.js 16 · Prisma · PostgreSQL',
@@ -239,7 +239,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'voxmaster',
-    image: '/projetos/voxmaster-web.jpg',
+    image: '/projetos/voxmaster',
     initials: 'VM',
     repo: null,
     cardTag: 'LangGraph · OpenAI · Next.js 15 · PostgreSQL',

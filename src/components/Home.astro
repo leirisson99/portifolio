@@ -1,7 +1,8 @@
 ---
 import { projects } from '../data/projects';
-import { projectPath } from '../data/paths';
+import { projectPath, imgSrc, imgSrcset } from '../data/paths';
 import Faq from './Faq.astro';
+import Icon from './Icon.astro';
 
 interface Props { lang: 'pt' | 'en'; }
 const { lang } = Astro.props;
@@ -34,10 +35,11 @@ const timeline = [
 
 // JSON entregue ao script do modal, já no idioma da página
 const modalData = Object.fromEntries(
-  projects.map((p) => [p.slug, { image: p.image, repo: p.repo, tags: p.tags, path: projectPath(lang, p.slug), ...p[lang] }]),
+  projects.map((p) => [p.slug, { image: p.image ? imgSrc(p.image, 1600) : null, repo: p.repo, tags: p.tags, path: projectPath(lang, p.slug), ...p[lang] }]),
 );
 const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
 ---
+<a class="skip-link" href="#main">{T('Pular para o conteúdo', 'Skip to content')}</a>
 <nav id="nav" aria-label={T('Navegação principal', 'Main navigation')}>
   <a class="logo" href={en ? '/en/' : '/'}>LEIRISSON<span>.</span>SOUZA</a>
   <ul class="nav-links">
@@ -55,7 +57,7 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
   </div>
 </nav>
 
-<main>
+<main id="main">
 <section class="hero" id="home">
   <canvas id="constellation" class="hero-canvas" aria-hidden="true"></canvas>
   <div class="hero-inner">
@@ -74,7 +76,7 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
       <div class="photo-col">
         <div class="photo-track">
           {[1, 2, 3, 1, 2, 3].map((n, i) => (
-            <div class="hero-photo"><img src={`/images/perfil${n}-web.jpg`} alt={i === 0 ? 'Leirisson Souza' : ''} aria-hidden={i === 0 ? undefined : 'true'} width="520" height="693" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? undefined : 'lazy'} decoding="async"></div>
+            <div class="hero-photo"><img src={`/images/perfil${n}-520.webp`} srcset={`/images/perfil${n}-260.webp 260w, /images/perfil${n}-520.webp 520w`} sizes="260px" alt={i === 0 ? 'Leirisson Souza' : ''} aria-hidden={i === 0 ? undefined : 'true'} width="520" height="925" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? undefined : 'lazy'} decoding="async"></div>
           ))}
         </div>
       </div>
@@ -116,7 +118,7 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
             <li class="pill">
               {icon === 'spark'
                 ? <svg class="pill-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d={sparkPath}/></svg>
-                : <img class="pill-icon" src={`https://cdn.simpleicons.org/${icon}/a1a1a1`} width="16" height="16" alt="" loading="lazy">}
+                : <Icon slug={icon} />}
               {label}
             </li>
           ))}
@@ -144,23 +146,23 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
     {projects.map((p, i) => {
       const t = p[lang];
       return (
-        <button type="button" class:list={['project-card', 'reveal', { 'project-card--placeholder': !p.image }]} data-project={p.slug} aria-haspopup="dialog">
+        <article class:list={['project-card', 'reveal', { 'project-card--placeholder': !p.image }]} data-project={p.slug}>
           {p.image
-            ? <img class="project-card-img" src={p.image} alt={`${t.name} — ${t.subtitle}`} loading="lazy" width="1600" height="1000" decoding="async">
+            ? <img class="project-card-img" src={imgSrc(p.image, 1600)} srcset={imgSrcset(p.image)} sizes="(max-width: 860px) 82vw, 64vw" alt={`${t.name} — ${t.subtitle}`} loading="lazy" width="1600" height="765" decoding="async">
             : <div class="project-card-img project-card-img--placeholder"><span class="project-card-placeholder-mark" aria-hidden="true">{p.initials}</span><span class="project-card-soon">{T('Screenshot em breve', 'Screenshot coming soon')}</span></div>}
           <div class="project-card-scrim"></div>
           <div class="project-card-index mono">{String(i + 1).padStart(2, '0')}</div>
           <div class="project-card-more" aria-hidden="true">{T('Ver detalhes →', 'View details →')}</div>
           <div class="project-card-body">
-            <h3 class="project-card-name">{t.name}</h3>
+            <h3 class="project-card-name"><button type="button" class="card-open" aria-haspopup="dialog">{t.name}</button></h3>
             <p class="project-card-desc">{t.desc}</p>
             <div class="project-card-tag">{p.cardTag}</div>
           </div>
-        </button>
+        </article>
       );
     })}
     <a href="#contact" class="project-end">
-      <span class="project-end-word" aria-hidden="true">{T('Fim', 'End')}</span>
+      <span class="project-end-word" aria-hidden="true" data-w={T('Fim', 'End')}></span>
       <span class="project-end-note" set:html={en ? '<b>That&rsquo;s it for now.</b>More projects coming soon — want to talk about the next one? →' : '<b>Por agora, é isso.</b>Mais projetos em breve — vamos conversar sobre o próximo? →'} />
     </a>
   </div>

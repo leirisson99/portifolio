@@ -33,11 +33,11 @@
 
 ## Fase 5 — Performance e acessibilidade
 - [x] Fontes self-host via @fontsource (sem `@import`)
-- [ ] Ícones simpleicons → sprite SVG local
-- [ ] Imagens em WebP/AVIF (`astro:assets`), `width`/`height`, lazy, prioridade no LCP
-- [ ] Pausar canvas/marquee fora da viewport; respeitar `prefers-reduced-motion`
-- [ ] Modal: focus trap; contraste dos textos nos cards; skip link; `aria-current`
-- [ ] Meta: Lighthouse ≥ 95, LCP < 2 s, CLS ≈ 0
+- [x] Ícones inline via pacote `simple-icons` (zero requests externos)
+- [x] Imagens em WebP com `srcset`, `width`/`height` e prioridade no LCP (`scripts/optimize-images.mjs`)
+- [x] Canvas, marquees e fotos do hero pausam fora da viewport; `prefers-reduced-motion` respeitado
+- [x] Cards como `article` + botão, contraste, skip link, `aria-current`, `<noscript>` para os reveals
+- [x] Lighthouse local: 99–100 em performance, acessibilidade, boas práticas e SEO; LCP 0,9 s; CLS ≈ 0
 
 ## Fase 6 — Medição
 - [ ] Search Console + Bing Webmaster

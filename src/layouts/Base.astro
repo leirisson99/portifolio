@@ -55,6 +55,7 @@ const locale = lang === 'en' ? 'en_US' : 'pt_BR';
 <meta name="twitter:description" content={description}>
 <meta name="twitter:image" content={ogImage}>
 
+<noscript><style>.reveal,.reveal-scale,.reveal-blur,.reveal-clip{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}</style></noscript>
 {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 </head>
 <body data-theme="dark">

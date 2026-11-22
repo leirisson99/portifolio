@@ -9,7 +9,7 @@ export const personLd = (lang: Lang) => ({
   '@id': `${SITE}/#person`,
   name: 'Leirisson Souza',
   url: url(lang),
-  image: `${SITE}/images/perfil1-web.jpg`,
+  image: `${SITE}/images/perfil1-520.webp`,
   email: 'mailto:leirisson.ti@hotmail.com',
   jobTitle: lang === 'en' ? 'Backend Developer & Applied AI' : 'Desenvolvedor Backend & IA Aplicada',
   description:
@@ -68,7 +68,7 @@ export const projectLd = (p: Project, lang: Lang) => ({
   inLanguage: lang === 'en' ? 'en' : 'pt-BR',
   author: { '@id': `${SITE}/#person` },
   keywords: p.tags.join(', '),
-  ...(p.image ? { image: `${SITE}${p.image}` } : {}),
+  ...(p.image ? { image: `${SITE}${p.image}-1600.webp` } : {}),
   ...(p.repo ? { codeRepository: p.repo, sameAs: [p.repo] } : {}),
 });
 
