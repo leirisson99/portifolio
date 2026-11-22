@@ -1,0 +1,32 @@
+---
+import { homePath } from '../data/paths';
+const { lang } = Astro.props as { lang: 'pt' | 'en' };
+const en = lang === 'en';
+const T = (pt: string, e: string) => (en ? e : pt);
+const h = homePath(lang);
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="logo" href={h}>LEIRISSON<span>.</span>SOUZA</a>
+      <p>{T('Desenvolvedor Backend & IA Aplicada. APIs, automações e SaaS de ponta a ponta.', 'Backend Developer & Applied AI. APIs, automations and SaaS, end to end.')}</p>
+    </div>
+    <nav class="footer-col" aria-label={T('Rodapé', 'Footer')}>
+      <h2>{T('Site', 'Site')}</h2>
+      <a href={`${h}#about`}>{T('Sobre', 'About')}</a>
+      <a href={`${h}#projects`}>{T('Projetos', 'Projects')}</a>
+      <a href="/blog/">Blog</a>
+      <a href={`${h}#faq`}>FAQ</a>
+      <a href="/Leirisson-Souza-CV.pdf" download>{T('Currículo (PDF)', 'Résumé (PDF · PT)')}</a>
+    </nav>
+    <div class="footer-col">
+      <h2>{T('Contato', 'Contact')}</h2>
+      <a href="mailto:leirisson.ti@hotmail.com">E-mail</a>
+      <a href="https://wa.me/5592993129862" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href="https://www.linkedin.com/in/leirisson-souza" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/leirisson" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/rss.xml">RSS</a>
+    </div>
+  </div>
+  <div class="wrap footer-base mono">{T('© 2026 Leirisson Souza. Todos os direitos reservados.', '© 2026 Leirisson Souza. All rights reserved.')}</div>
+</footer>

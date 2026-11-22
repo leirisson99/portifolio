@@ -46,3 +46,11 @@
 
 ## Ordem
 0 → 1 → 5 → 2 → 3 → 4 → 6
+
+## Revisão de front (pós-lançamento do plano)
+- [x] Menu hambúrguer + botões sempre visíveis no mobile; ícone de tema em SVG
+- [x] Hero mobile sem corte; cards mobile reorganizados; foco por teclado traz o card da galeria para a tela
+- [x] Tema persistido e respeitando `prefers-color-scheme`, sem flash
+- [x] Capas de arquitetura geradas (`scripts/gen-covers.mjs`) para CobraCerta, Convoca, Kabru e Gráfy
+- [x] Hero com prova (SJAM) + currículo em PDF; stack com contagem de uso por projeto
+- [x] FAQ/Contato renumerados; marquees 5 → 2; rodapé completo; anterior/próximo nos projetos

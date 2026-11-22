@@ -1,8 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import SubNav from './SubNav.astro';
+import Footer from './Footer.astro';
 import { projects } from '../data/projects';
-import { projectPath, homePath, imgSrc, imgSrcset } from '../data/paths';
+import { projectPath, homePath, imgSrc, imgSrcset, coverAlt } from '../data/paths';
 import { personLd, projectLd, breadcrumbLd } from '../data/seo';
 
 const { lang, slug } = Astro.props;
@@ -10,6 +11,9 @@ const en = lang === 'en';
 const T = (pt: string, e: string) => (en ? e : pt);
 const p = projects.find((x) => x.slug === slug)!;
 const t = p[lang];
+const idx = projects.findIndex((x) => x.slug === slug);
+const prev = projects[(idx - 1 + projects.length) % projects.length];
+const next = projects[(idx + 1) % projects.length];
 const others = projects.filter((x) => x.slug !== slug);
 ---
 <Base
@@ -30,7 +34,7 @@ const others = projects.filter((x) => x.slug !== slug);
       <div class="crumbs"><a href={homePath(lang)}>{T('Início', 'Home')}</a> / <a href={`${homePath(lang)}#projects`}>{T('Projetos', 'Projects')}</a> / {t.name}</div>
       <h1>{t.name}</h1>
       <p class="page-sub">{t.subtitle}</p>
-      {p.image && <img class="page-cover" src={imgSrc(p.image, 1600)} srcset={imgSrcset(p.image)} sizes="(max-width: 860px) 100vw, 780px" alt={`${t.name} — ${t.subtitle}`} width="1600" height="765" decoding="async" fetchpriority="high">}
+      {p.image && <img class="page-cover" src={imgSrc(p.image, 1600)} srcset={imgSrcset(p.image)} sizes="(max-width: 860px) 100vw, 780px" alt={coverAlt(lang, t.name, t.subtitle, p.cover)} width="1600" height="1000" decoding="async" fetchpriority="high">}
       <p class="page-lead">{t.intro}</p>
       <h2>{T('Destaques técnicos', 'Technical highlights')}</h2>
       <ul class="modal-points">{t.points.map((pt) => <li>{pt}</li>)}</ul>
@@ -40,11 +44,15 @@ const others = projects.filter((x) => x.slug !== slug);
         {p.repo && <a class="btn btn-solid" href={p.repo} target="_blank" rel="noopener noreferrer">{T('Ver repositório →', 'View repository →')}</a>}
         <a class="btn btn-outline" href={`${homePath(lang)}#contact`}>{T('Quer algo parecido? Fale comigo →', 'Want something similar? Get in touch →')}</a>
       </div>
+      <nav class="pager" aria-label={T('Navegar entre projetos', 'Browse projects')}>
+        <a href={projectPath(lang, prev.slug)}><span>← {T('Anterior', 'Previous')}</span><b>{prev[lang].name}</b></a>
+        <a href={projectPath(lang, next.slug)} class="pager-next"><span>{T('Próximo', 'Next')} →</span><b>{next[lang].name}</b></a>
+      </nav>
       <h2>{T('Outros projetos', 'Other projects')}</h2>
       <ul class="related">
         {others.map((o) => <li><a href={projectPath(lang, o.slug)}><b>{o[lang].name}</b><span>{o[lang].subtitle}</span></a></li>)}
       </ul>
     </article>
   </main>
-  <footer class="site-footer wrap"><div class="footer-copy mono">{T('© 2026 Leirisson Souza.', '© 2026 Leirisson Souza.')}</div></footer>
+  <Footer lang={lang} />
 </Base>

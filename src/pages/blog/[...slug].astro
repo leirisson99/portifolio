@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SubNav from '../../components/SubNav.astro';
+import Footer from '../../components/Footer.astro';
 import { getPosts, readingTime, fmtDate } from '../../data/blog';
 import { personLd, breadcrumbLd } from '../../data/seo';
 import { SITE } from '../../../astro.config.mjs';
@@ -46,5 +47,5 @@ const articleLd = {
       <div class="page-actions"><a class="btn btn-outline" href="/#contact">Quer conversar sobre isso? Fale comigo →</a></div>
     </article>
   </main>
-  <footer class="site-footer wrap"><div class="footer-copy mono">© 2026 Leirisson Souza.</div></footer>
+  <Footer lang="pt" />
 </Base>

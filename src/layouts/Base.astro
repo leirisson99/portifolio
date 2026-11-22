@@ -28,6 +28,7 @@ const locale = lang === 'en' ? 'en_US' : 'pt_BR';
 <html lang={lang === 'en' ? 'en' : 'pt-BR'}>
 <head>
 <meta charset="UTF-8">
+<script is:inline>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t)}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content={description}>
@@ -62,7 +63,7 @@ const locale = lang === 'en' ? 'en_US' : 'pt_BR';
 <noscript><style>.reveal,.reveal-scale,.reveal-blur,.reveal-clip{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}</style></noscript>
 {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 </head>
-<body data-theme="dark">
+<body>
 <slot />
 <script>
   import '../scripts/main.js';

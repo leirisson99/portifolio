@@ -1,13 +1,17 @@
 ---
 import { projects } from '../data/projects';
-import { projectPath, imgSrc, imgSrcset } from '../data/paths';
+import { projectPath, imgSrc, imgSrcset, coverAlt } from '../data/paths';
 import Faq from './Faq.astro';
 import Icon from './Icon.astro';
+import NavControls from './NavControls.astro';
+import Footer from './Footer.astro';
 
 interface Props { lang: 'pt' | 'en'; }
 const { lang } = Astro.props;
 const en = lang === 'en';
 const T = (pt: string, e: string) => (en ? e : pt);
+const usage = (label: string) =>
+  projects.filter((p) => p.tags.some((t) => { const a = t.toLowerCase(), b = label.toLowerCase(); return a === b || a.startsWith(b + ' '); })).length;
 const otherHref = en ? '/' : '/en/';
 
 const marqueeValues = en
@@ -42,19 +46,17 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
 <a class="skip-link" href="#main">{T('Pular para o conteúdo', 'Skip to content')}</a>
 <nav id="nav" aria-label={T('Navegação principal', 'Main navigation')}>
   <a class="logo" href={en ? '/en/' : '/'}>LEIRISSON<span>.</span>SOUZA</a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="nav-links">
     <li><a href="#home">{T('Início', 'Home')}</a></li>
     <li><a href="#about">{T('Sobre', 'About')}</a></li>
     <li><a href="#stack">Stack</a></li>
     <li><a href="#projects">{T('Projetos', 'Projects')}</a></li>
     <li><a href="#roadmap">{T('Jornada', 'Journey')}</a></li>
+    <li><a href="#faq">FAQ</a></li>
     <li><a href="/blog/">Blog</a></li>
     <li><a href="#contact">{T('Contato', 'Contact')}</a></li>
   </ul>
-  <div class="nav-right">
-    <a id="lang-toggle" href={otherHref} hreflang={en ? 'pt-BR' : 'en'} lang={en ? 'pt-BR' : 'en'} title={T('Mudar para inglês', 'Switch to Portuguese')}><span>{en ? 'PT' : 'EN'}</span></a>
-    <button id="theme-toggle" type="button" title={T('Alternar tema', 'Toggle theme')} aria-label={T('Alternar tema', 'Toggle theme')}><span aria-hidden="true">◐</span></button>
-  </div>
+  <NavControls lang={lang} otherHref={otherHref} />
 </nav>
 
 <main id="main">
@@ -67,9 +69,13 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
       <p set:html={en
         ? 'I build APIs, automations, and AI-powered systems &mdash; from technical spec to deploy. I have roots in infrastructure, which makes me design systems thinking about how they run in <b>production</b>, not just how they work on my machine.'
         : 'Construo APIs, automações e sistemas com IA — do spec técnico ao deploy. Tenho raiz em infraestrutura, o que me faz projetar sistemas pensando em como rodam em <b>produção</b>, não apenas em como funcionam no meu computador.'} />
+      <div class="hero-proof" set:html={en
+        ? '<b>At the Federal Court of Amazonas</b>, I built an LLM-powered WhatsApp assistant that cut ticket opening time from hours to seconds.'
+        : '<b>Na Justiça Federal do Amazonas</b>, construí um atendimento com LLM via WhatsApp que reduziu a abertura de chamados de horas para segundos.'} />
       <div class="hero-cta">
         <a href="#contact" class="btn btn-solid">{T('Falar comigo →', 'Get in touch →')}</a>
         <a href="#projects" class="btn btn-outline">{T('◎ Ver projetos', '◎ View projects')}</a>
+        <a href="/Leirisson-Souza-CV.pdf" class="btn btn-outline" download>{T('↓ Currículo (PDF)', '↓ Résumé (PDF · PT)')}</a>
       </div>
     </div>
     <div class="hero-photos">
@@ -104,31 +110,32 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
   </div>
 </section>
 
-<div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
-
 <section class="section" id="stack">
   <div class="wrap">
     <div class="section-tag reveal">[002]</div>
     <h2 class="section-title reveal">Stack</h2>
+    <p class="stack-legend reveal">{T('O número indica em quantos projetos do portfólio a tecnologia é usada.', 'The number shows how many portfolio projects use each technology.')}</p>
     {stack.map((cat, i) => (
       <div class="stack-cat reveal">
         <div class="stack-cat-head"><span class="stack-num mono">{String(i + 1).padStart(2, '0')}</span><h3>{cat.title}</h3></div>
         <ul class="pills">
-          {cat.items.map(([icon, label]) => (
-            <li class="pill">
-              {icon === 'spark'
-                ? <svg class="pill-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d={sparkPath}/></svg>
-                : <Icon slug={icon} />}
-              {label}
-            </li>
-          ))}
+          {cat.items.map(([icon, label]) => {
+            const n = usage(label);
+            return (
+              <li class:list={['pill', { 'pill--core': n >= 3 }]} title={n ? T(`Usado em ${n} ${n === 1 ? 'projeto' : 'projetos'} do portfólio`, `Used in ${n} portfolio ${n === 1 ? 'project' : 'projects'}`) : undefined}>
+                {icon === 'spark'
+                  ? <svg class="pill-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d={sparkPath}/></svg>
+                  : <Icon slug={icon} />}
+                {label}
+                {n > 0 && <span class="pill-count" aria-hidden="true">×{n}</span>}
+              </li>
+            );
+          })}
         </ul>
       </div>
     ))}
   </div>
 </section>
-
-<div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
 
 <section class="section" id="projects">
  <div class="projects-track" id="projects-track">
@@ -148,7 +155,7 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
       return (
         <article class:list={['project-card', 'reveal', { 'project-card--placeholder': !p.image }]} data-project={p.slug}>
           {p.image
-            ? <img class="project-card-img" src={imgSrc(p.image, 1600)} srcset={imgSrcset(p.image)} sizes="(max-width: 860px) 82vw, 64vw" alt={`${t.name} — ${t.subtitle}`} loading="lazy" width="1600" height="765" decoding="async">
+            ? <img class="project-card-img" src={imgSrc(p.image, 1600)} srcset={imgSrcset(p.image)} sizes="(max-width: 860px) 82vw, 64vw" alt={coverAlt(lang, t.name, t.subtitle, p.cover)} loading="lazy" width="1600" height="1000" decoding="async">
             : <div class="project-card-img project-card-img--placeholder"><span class="project-card-placeholder-mark" aria-hidden="true">{p.initials}</span><span class="project-card-soon">{T('Screenshot em breve', 'Screenshot coming soon')}</span></div>}
           <div class="project-card-scrim"></div>
           <div class="project-card-index mono">{String(i + 1).padStart(2, '0')}</div>
@@ -196,8 +203,6 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
 </div>
 <script type="application/json" id="projects-data" set:html={JSON.stringify(modalData)} />
 
-<div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
-
 <section class="section" id="roadmap">
   <div class="wrap">
     <div class="section-tag reveal">[004]</div>
@@ -220,13 +225,13 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
   </div>
 </section>
 
-<Faq lang={lang} />
+<Faq lang={lang} tag="[005]" />
 
 <div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
 
 <section class="section" id="contact">
   <div class="wrap contact-inner">
-    <div class="section-tag reveal">[005]</div>
+    <div class="section-tag reveal">[006]</div>
     <h2 class="contact-title reveal">{T('Contato', 'Contact')}</h2>
     <p class="contact-sub reveal">{T('Aberto para novos projetos, vagas backend/IA ou consultoria em automação.', 'Open to new projects, backend/AI roles, or automation consulting.')}</p>
     <p class="contact-sub reveal">{T('Respondo em até 24h. WhatsApp costuma ser mais rápido.', 'I reply within 24h. WhatsApp is usually faster.')}</p>
@@ -240,11 +245,4 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
 </section>
 </main>
 
-<footer class="site-footer wrap">
-  <div class="footer-copy mono">{T('© 2026 Leirisson Souza. Todos os direitos reservados.', '© 2026 Leirisson Souza. All rights reserved.')}</div>
-  <div class="footer-links">
-    <a href="/blog/">Blog</a>
-    <a href="https://www.linkedin.com/in/leirisson-souza" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a href="https://github.com/leirisson" target="_blank" rel="noopener noreferrer">GitHub</a>
-  </div>
-</footer>
+<Footer lang={lang} />

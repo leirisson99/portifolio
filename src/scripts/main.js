@@ -2,12 +2,13 @@ const nav = document.getElementById('nav') || document.createElement('div');
 window.addEventListener('scroll', ()=>{ nav.classList.toggle('scrolled', window.scrollY > 40); });
 
 const toggle = document.getElementById('theme-toggle');
-const body = document.body;
+const body = document.documentElement; // tema vive em <html data-theme>
 toggle.addEventListener('click', ()=>{
   toggle.classList.add('spin');
   setTimeout(()=>{
     const next = body.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     body.setAttribute('data-theme', next);
+    try{ localStorage.setItem('theme', next); }catch(e){}
     toggle.classList.remove('spin');
   }, 175);
 });
@@ -136,6 +137,17 @@ tlItems.forEach(el=> tlObserver.observe(el));
     if(!pinned) onNativeScroll();
   }
 
+  gallery.addEventListener('focusin', (e)=>{
+    if(!pinned) return;
+    const card = e.target.closest('.project-card');
+    if(!card) return;
+    const r = card.getBoundingClientRect();
+    if(r.left >= 0 && r.right <= window.innerWidth) return;
+    const translate = Math.min(maxTranslate, Math.max(0, card.offsetLeft - window.innerWidth * 0.08));
+    const scrollable = track.offsetHeight - window.innerHeight;
+    const trackTop = track.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: trackTop + (maxTranslate ? translate / maxTranslate : 0) * scrollable, behavior: 'auto' });
+  });
   window.addEventListener('scroll', onScroll, { passive: true });
   viewport.addEventListener('scroll', onNativeScroll, { passive: true });
   window.addEventListener('resize', evaluateMode);
@@ -355,12 +367,32 @@ tlItems.forEach(el=> tlObserver.observe(el));
   const links = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
   if(!links.length || !('IntersectionObserver' in window)) return;
   const map = new Map(links.map(a=>[a.getAttribute('href').slice(1), a]));
+  const langLink = document.getElementById('lang-toggle');
+  const langBase = langLink && /^\/(en\/)?$/.test(langLink.getAttribute('href')) ? langLink.getAttribute('href') : null;
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{
       if(!e.isIntersecting) return;
       links.forEach(a=> a.removeAttribute('aria-current'));
+      if(langLink && langBase) langLink.setAttribute('href', langBase + '#' + e.target.id);
       const a = map.get(e.target.id); if(a) a.setAttribute('aria-current','true');
     });
   }, { rootMargin:'-45% 0px -50% 0px' });
   map.forEach((_, id)=>{ const el = document.getElementById(id); if(el) io.observe(el); });
+})();
+
+/* Menu mobile */
+(function(){
+  const btn = document.getElementById('menu-btn');
+  const navEl = document.getElementById('nav');
+  const list = document.getElementById('nav-links');
+  if(!btn || !navEl || !list) return;
+  const set = (open)=>{
+    navEl.classList.toggle('menu-open', open);
+    btn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  };
+  btn.addEventListener('click', ()=> set(!navEl.classList.contains('menu-open')));
+  list.addEventListener('click', (e)=>{ if(e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape' && navEl.classList.contains('menu-open')){ set(false); btn.focus(); } });
+  window.matchMedia('(min-width: 1025px)').addEventListener('change', (e)=>{ if(e.matches) set(false); });
 })();
