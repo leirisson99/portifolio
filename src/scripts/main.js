@@ -1,4 +1,4 @@
-const nav = document.getElementById('nav');
+const nav = document.getElementById('nav') || document.createElement('div');
 window.addEventListener('scroll', ()=>{ nav.classList.toggle('scrolled', window.scrollY > 40); });
 
 const toggle = document.getElementById('theme-toggle');
@@ -70,8 +70,8 @@ tlItems.forEach(el=> tlObserver.observe(el));
   const viewport = document.getElementById('projects-viewport');
   const gallery = document.getElementById('project-gallery');
   const fill = document.getElementById('gallery-fill');
-  const fadeLeft = viewport.querySelector('.projects-viewport-fade.left');
-  const fadeRight = viewport.querySelector('.projects-viewport-fade.right');
+  const fadeLeft = viewport?.querySelector('.projects-viewport-fade.left');
+  const fadeRight = viewport?.querySelector('.projects-viewport-fade.right');
   if(!track || !viewport || !gallery) return;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -282,6 +282,7 @@ tlItems.forEach(el=> tlObserver.observe(el));
   const modalTags = document.getElementById('modal-tags');
   const modalMedia = document.querySelector('.modal-media');
   const modalRepo = document.getElementById('modal-repo');
+  const modalPage = document.getElementById('modal-page');
 
   let lastFocused = null;
   const esc = (s)=> s.replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -298,6 +299,7 @@ tlItems.forEach(el=> tlObserver.observe(el));
     modalIntro.textContent = p.intro;
     modalPoints.innerHTML = p.points.map(pt => `<li>${esc(pt)}</li>`).join('');
     modalTags.innerHTML = p.tags.map(tag => `<span>${esc(tag)}</span>`).join('');
+    modalPage.href = p.path;
     if(p.repo){ modalRepo.href = p.repo; modalRepo.hidden = false; } else { modalRepo.hidden = true; }
     overlay.hidden = false;
     document.body.style.overflow = 'hidden';

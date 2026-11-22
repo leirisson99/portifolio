@@ -29,3 +29,51 @@ export const websiteLd = (lang: Lang) => ({
   inLanguage: lang === 'en' ? 'en' : 'pt-BR',
   publisher: { '@id': `${SITE}/#person` },
 });
+
+export const faq = (lang: Lang) =>
+  lang === 'en'
+    ? [
+        ['What kind of projects do you take on?', 'Backend and API development, automations (n8n, WhatsApp integrations), systems that use LLMs, AI agents and RAG, and multi-tenant SaaS built end to end. I also offer automation and AI consulting for small businesses.'],
+        ['What is your technology stack?', 'Node.js, TypeScript and Fastify with Prisma on PostgreSQL as my main backend stack; Python and Java/Spring Boot as well. For AI I use LangGraph, LangChain, RAG with pgvector, Whisper and the Model Context Protocol (MCP). On the frontend, Next.js and React. Docker and GitHub Actions for delivery.'],
+        ['Have you used AI in production?', 'Yes. At ILHA Services I built intelligent WhatsApp support with n8n and an LLM integrated with GLPI, and a case-tracking assistant on the DataJud API with AI-generated summaries. My own products, such as Convoca, Gráfy and VoxMaster, use LLM agents orchestrated with LangGraph.'],
+        ['What is your background?', 'I started in IT support and infrastructure (five years), then moved into software development: technical degree in IT from IFAM, IT degree at Faculdade Wyden, and a postgraduate degree in Software Engineering focused on Applied AI at UNIPDS (in progress).'],
+        ['Are you available for new work?', 'Yes. I am open to new projects, backend/AI roles and automation consulting. I reply within 24 hours; WhatsApp is usually faster.'],
+      ]
+    : [
+        ['Que tipo de projeto você atende?', 'Desenvolvimento de backend e APIs, automações (n8n, integrações com WhatsApp), sistemas que usam LLMs, agentes de IA e RAG, e SaaS multi-tenant de ponta a ponta. Também ofereço consultoria em automação e IA para pequenos negócios.'],
+        ['Qual é a sua stack?', 'Node.js, TypeScript e Fastify com Prisma sobre PostgreSQL como stack principal de backend; também Python e Java/Spring Boot. Em IA uso LangGraph, LangChain, RAG com pgvector, Whisper e Model Context Protocol (MCP). No frontend, Next.js e React. Docker e GitHub Actions para entrega.'],
+        ['Você já usou IA em produção?', 'Sim. Na ILHA Services construí atendimento inteligente via WhatsApp com n8n e LLM integrado ao GLPI, e um assistente processual sobre a API DataJud com resumos gerados por IA. Meus produtos próprios, como Convoca, Gráfy e VoxMaster, usam agentes de LLM orquestrados com LangGraph.'],
+        ['Qual é a sua formação?', 'Comecei em suporte e infraestrutura de TI (cinco anos) e migrei para desenvolvimento de software: técnico em Informática no IFAM, Tecnólogo em TI na Faculdade Wyden e pós-graduação em Engenharia de Software com foco em IA Aplicada na UNIPDS (em andamento).'],
+        ['Você está disponível para novos trabalhos?', 'Sim. Estou aberto a novos projetos, vagas backend/IA e consultoria em automação. Respondo em até 24h; o WhatsApp costuma ser mais rápido.'],
+      ];
+
+export const faqLd = (lang: Lang) => ({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: lang === 'en' ? 'en' : 'pt-BR',
+  mainEntity: faq(lang).map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+});
+
+import type { Project } from './projects';
+import { projectPath } from './paths';
+
+export const projectLd = (p: Project, lang: Lang) => ({
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  '@id': `${SITE}${projectPath(lang, p.slug)}#project`,
+  name: p[lang].name,
+  alternateName: p[lang].subtitle,
+  description: p[lang].intro,
+  url: `${SITE}${projectPath(lang, p.slug)}`,
+  inLanguage: lang === 'en' ? 'en' : 'pt-BR',
+  author: { '@id': `${SITE}/#person` },
+  keywords: p.tags.join(', '),
+  ...(p.image ? { image: `${SITE}${p.image}` } : {}),
+  ...(p.repo ? { codeRepository: p.repo, sameAs: [p.repo] } : {}),
+});
+
+export const breadcrumbLd = (items: [string, string][]) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${path}` })),
+});

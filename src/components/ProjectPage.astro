@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import SubNav from './SubNav.astro';
+import { projects } from '../data/projects';
+import { projectPath, homePath } from '../data/paths';
+import { personLd, projectLd, breadcrumbLd } from '../data/seo';
+
+const { lang, slug } = Astro.props;
+const en = lang === 'en';
+const T = (pt: string, e: string) => (en ? e : pt);
+const p = projects.find((x) => x.slug === slug)!;
+const t = p[lang];
+const others = projects.filter((x) => x.slug !== slug);
+---
+<Base
+  lang={lang}
+  title={`${t.name} — ${t.subtitle} | Leirisson Souza`}
+  description={t.intro.length > 158 ? t.intro.slice(0, 155).trimEnd() + '…' : t.intro}
+  path={projectPath(lang, slug)}
+  alternates={{ pt: projectPath('pt', slug), en: projectPath('en', slug) }}
+  jsonLd={[
+    personLd(lang),
+    projectLd(p, lang),
+    breadcrumbLd([[T('Início', 'Home'), homePath(lang)], [T('Projetos', 'Projects'), `${homePath(lang)}#projects`], [t.name, projectPath(lang, slug)]]),
+  ]}
+>
+  <SubNav lang={lang} otherHref={projectPath(en ? 'pt' : 'en', slug)} />
+  <main class="page">
+    <article class="wrap page-narrow">
+      <div class="crumbs"><a href={homePath(lang)}>{T('Início', 'Home')}</a> / <a href={`${homePath(lang)}#projects`}>{T('Projetos', 'Projects')}</a> / {t.name}</div>
+      <h1>{t.name}</h1>
+      <p class="page-sub">{t.subtitle}</p>
+      {p.image && <img class="page-cover" src={p.image} alt={`${t.name} — ${t.subtitle}`} width="1600" height="1000" decoding="async" fetchpriority="high">}
+      <p class="page-lead">{t.intro}</p>
+      <h2>{T('Destaques técnicos', 'Technical highlights')}</h2>
+      <ul class="modal-points">{t.points.map((pt) => <li>{pt}</li>)}</ul>
+      <h2>{T('Tecnologias', 'Technologies')}</h2>
+      <div class="modal-tags">{p.tags.map((tag) => <span>{tag}</span>)}</div>
+      <div class="page-actions">
+        {p.repo && <a class="btn btn-solid" href={p.repo} target="_blank" rel="noopener noreferrer">{T('Ver repositório →', 'View repository →')}</a>}
+        <a class="btn btn-outline" href={`${homePath(lang)}#contact`}>{T('Quer algo parecido? Fale comigo →', 'Want something similar? Get in touch →')}</a>
+      </div>
+      <h2>{T('Outros projetos', 'Other projects')}</h2>
+      <ul class="related">
+        {others.map((o) => <li><a href={projectPath(lang, o.slug)}><b>{o[lang].name}</b><span>{o[lang].subtitle}</span></a></li>)}
+      </ul>
+    </article>
+  </main>
+  <footer class="site-footer wrap"><div class="footer-copy mono">{T('© 2026 Leirisson Souza.', '© 2026 Leirisson Souza.')}</div></footer>
+</Base>

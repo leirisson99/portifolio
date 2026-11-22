@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import SubNav from '../../components/SubNav.astro';
+import { getPosts, readingTime, fmtDate } from '../../data/blog';
+import { personLd, breadcrumbLd } from '../../data/seo';
+const posts = await getPosts();
+---
+<Base
+  lang="pt"
+  title="Blog — Leirisson Souza | IA Aplicada e Backend"
+  description="Notas técnicas sobre IA aplicada, agentes, RAG, MCP e backend em produção, escritas a partir de projetos reais."
+  path="/blog/"
+  alternates={{ pt: '/blog/', en: '/blog/' }}
+  jsonLd={[personLd('pt'), breadcrumbLd([['Início', '/'], ['Blog', '/blog/']])]}
+>
+  <SubNav lang="pt" />
+  <main class="page">
+    <div class="wrap page-narrow">
+      <div class="crumbs"><a href="/">Início</a> / Blog</div>
+      <h1>Blog</h1>
+      <p class="page-sub">IA aplicada · Agentes · Backend em produção</p>
+      {posts.length === 0
+        ? <p class="prose">Os primeiros textos estão a caminho.</p>
+        : <ul class="post-list">
+            {posts.map((p) => (
+              <li><a href={`/blog/${p.id}/`}>
+                <div class="post-meta">{fmtDate(p.data.date)} · {readingTime(p.body ?? '')} min{import.meta.env.DEV && p.data.draft ? ' · RASCUNHO' : ''}</div>
+                <h2>{p.data.title}</h2>
+                <p>{p.data.description}</p>
+              </a></li>
+            ))}
+          </ul>}
+    </div>
+  </main>
+  <footer class="site-footer wrap"><div class="footer-copy mono">© 2026 Leirisson Souza.</div><div class="footer-links"><a href="/rss.xml">RSS</a></div></footer>
+</Base>

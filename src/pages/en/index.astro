@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Home from '../../components/Home.astro';
-import { personLd, websiteLd } from '../../data/seo';
+import { personLd, websiteLd, faqLd } from '../../data/seo';
 ---
 <Base
   lang="en"
@@ -9,7 +9,7 @@ import { personLd, websiteLd } from '../../data/seo';
   description="Backend developer focused on Applied AI — LLMs, agents, RAG and MCP. I build APIs, automations and SaaS end to end with Node.js, TypeScript, Python and Java/Spring."
   path="/en/"
   alternates={{ pt: '/', en: '/en/' }}
-  jsonLd={[personLd('en'), websiteLd('en')]}
+  jsonLd={[personLd('en'), websiteLd('en'), faqLd('en')]}
 >
   <Home lang="en" />
 </Base>

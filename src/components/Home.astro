@@ -1,5 +1,7 @@
 ---
 import { projects } from '../data/projects';
+import { projectPath } from '../data/paths';
+import Faq from './Faq.astro';
 
 interface Props { lang: 'pt' | 'en'; }
 const { lang } = Astro.props;
@@ -32,7 +34,7 @@ const timeline = [
 
 // JSON entregue ao script do modal, já no idioma da página
 const modalData = Object.fromEntries(
-  projects.map((p) => [p.slug, { image: p.image, repo: p.repo, tags: p.tags, ...p[lang] }]),
+  projects.map((p) => [p.slug, { image: p.image, repo: p.repo, tags: p.tags, path: projectPath(lang, p.slug), ...p[lang] }]),
 );
 const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
 ---
@@ -44,6 +46,7 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
     <li><a href="#stack">Stack</a></li>
     <li><a href="#projects">{T('Projetos', 'Projects')}</a></li>
     <li><a href="#roadmap">{T('Jornada', 'Journey')}</a></li>
+    <li><a href="/blog/">Blog</a></li>
     <li><a href="#contact">{T('Contato', 'Contact')}</a></li>
   </ul>
   <div class="nav-right">
@@ -184,6 +187,7 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
       <ul class="modal-points" id="modal-points"></ul>
       <span class="modal-label">{T('Tecnologias', 'Technologies')}</span>
       <div class="modal-tags" id="modal-tags"></div>
+      <a class="modal-repo" id="modal-page" href="#" style="margin-right:22px">{T('Página completa →', 'Full page →')}</a>
       <a class="modal-repo" id="modal-repo" href="#" target="_blank" rel="noopener noreferrer" hidden>{T('Ver repositório →', 'View repository →')}</a>
     </div>
   </div>
@@ -214,6 +218,8 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
   </div>
 </section>
 
+<Faq lang={lang} />
+
 <div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
 
 <section class="section" id="contact">
@@ -235,6 +241,7 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
 <footer class="site-footer wrap">
   <div class="footer-copy mono">{T('© 2026 Leirisson Souza. Todos os direitos reservados.', '© 2026 Leirisson Souza. All rights reserved.')}</div>
   <div class="footer-links">
+    <a href="/blog/">Blog</a>
     <a href="https://www.linkedin.com/in/leirisson-souza" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a href="https://github.com/leirisson" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>

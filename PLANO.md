@@ -12,23 +12,23 @@
 - [x] canonical, hreflang, OG/Twitter, theme-color, favicon, apple-touch-icon
 - [x] Imagem OG 1200×630 (`scripts/gen-og.mjs`)
 - [x] `sitemap.xml` e `robots.txt` (inclui crawlers de IA)
-- [~] JSON-LD: `Person` e `WebSite` feitos; `CreativeWork` por projeto e `BlogPosting` pendentes
+- [x] JSON-LD: `Person`, `WebSite`, `FAQPage`, `CreativeWork` por projeto, `BreadcrumbList`, `BlogPosting`
 - [x] Hierarquia de headings, `alt` reais, `rel="noopener noreferrer"`
 
 ## Fase 2 — Conteúdo e projetos
 - [ ] Screenshots/capas dos 4 projetos sem imagem (CobraCerta, Convoca, Kabru, Gráfy)
-- [ ] Página própria por projeto: problema → solução → stack → resultado → repo/demo
+- [x] Página própria por projeto (`/projetos/<slug>/`, `/en/projects/<slug>/`), com link no modal
 - [ ] Incluir novos projetos (**pendente: lista + material**)
 
 ## Fase 3 — GEO (buscadores de IA)
-- [ ] `llms.txt` e `llms-full.txt`
-- [ ] robots.txt liberando GPTBot, ClaudeBot, PerplexityBot, Google-Extended
-- [ ] Bloco "Sobre" factual e citável; FAQ com `FAQPage`
+- [x] `llms.txt` e `llms-full.txt` gerados a partir dos dados do site
+- [x] robots.txt liberando GPTBot, ClaudeBot, PerplexityBot, Google-Extended
+- [~] FAQ com `FAQPage` feito; bloco "Sobre" factual pode ser reforçado
 - [ ] Consistência de entidade com LinkedIn/GitHub
 
 ## Fase 4 — Blog
-- [ ] Content collection `blog` (MDX), RSS, tags, tempo de leitura, `BlogPosting` JSON-LD
-- [ ] Posts iniciais sugeridos: RAG com pgvector; MCP na prática; agentes com LangGraph em produção; lições de infra para backend
+- [x] Content collection `blog` (Markdown), RSS, tempo de leitura, `BlogPosting` (blog só em PT por enquanto)
+- [~] 1º post escrito como rascunho (`draft: true`): LangGraph no VoxMaster; faltam os demais
 - [ ] Cada post: resposta direta no topo, headings em forma de pergunta, exemplos de código
 
 ## Fase 5 — Performance e acessibilidade

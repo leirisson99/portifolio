@@ -1,0 +1,16 @@
+---
+import { faq } from '../data/seo';
+const { lang } = Astro.props;
+const items = faq(lang);
+---
+<section class="section" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="section-tag reveal">[FAQ]</div>
+    <h2 class="section-title reveal">{lang === 'en' ? 'Frequently asked questions' : 'Perguntas frequentes'}</h2>
+    <div class="faq-list reveal">
+      {items.map(([q, a]) => (
+        <details class="faq-item"><summary>{q}</summary><p>{a}</p></details>
+      ))}
+    </div>
+  </div>
+</section>
