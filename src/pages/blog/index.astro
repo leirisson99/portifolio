@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SubNav from '../../components/SubNav.astro';
+import Footer from '../../components/Footer.astro';
 import { getPosts, readingTime, fmtDate } from '../../data/blog';
 import { personLd, breadcrumbLd } from '../../data/seo';
 const posts = await getPosts();
@@ -32,5 +33,5 @@ const posts = await getPosts();
           </ul>}
     </div>
   </main>
-  <footer class="site-footer wrap"><div class="footer-copy mono">© 2026 Leirisson Souza.</div><div class="footer-links"><a href="/rss.xml">RSS</a></div></footer>
+  <Footer lang="pt" />
 </Base>

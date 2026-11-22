@@ -1,13 +1,17 @@
 ---
 import { projects } from '../data/projects';
-import { projectPath, imgSrc, imgSrcset } from '../data/paths';
+import { projectPath, imgSrc, imgSrcset, coverAlt } from '../data/paths';
 import Faq from './Faq.astro';
 import Icon from './Icon.astro';
+import NavControls from './NavControls.astro';
+import Footer from './Footer.astro';
 
 interface Props { lang: 'pt' | 'en'; }
 const { lang } = Astro.props;
 const en = lang === 'en';
 const T = (pt: string, e: string) => (en ? e : pt);
+const usage = (label: string) =>
+  projects.filter((p) => p.tags.some((t) => { const a = t.toLowerCase(), b = label.toLowerCase(); return a === b || a.startsWith(b + ' '); })).length;
 const otherHref = en ? '/' : '/en/';
 
 const marqueeValues = en
@@ -26,11 +30,11 @@ const stack = [
 
 const timeline = [
   { year: '2016–2020', title: T('IFAM — Campus Coari', 'IFAM — Coari Campus'), text: T('Ensino Médio Integrado ao Técnico em Informática. Primeiro contato estruturado com lógica, redes e disciplina de estudo — base técnica que carrego até hoje.', 'Technical high school integrated with a degree in Information Technology. My first structured contact with logic, networking, and study discipline — a technical foundation I still carry today.'), tags: [] },
-  { year: '2019–2024', title: T('Suporte & Infraestrutura de TI', 'IT Support & Infrastructure'), text: T('Cinco anos em suporte técnico, redes e infraestrutura — UNOPAR, ParaísoNet, Grupo Bringel. Aprendi como sistemas quebram na prática: latência, disponibilidade, permissões, o operacional real. Essa vivência hoje orienta como projeto código para produção.', 'Five years in technical support, networking, and infrastructure — UNOPAR, ParaísoNet, Grupo Bringel. I learned how systems actually break in practice: latency, availability, permissions, real-world operations. That experience now shapes how I design code for production.'), tags: ['Windows Server', 'Active Directory', 'GLPI', T('Redes', 'Networking')] },
+  { year: '2019–2025', title: T('Suporte, Infraestrutura & Automação de TI', 'IT Support, Infrastructure & Automation'), text: T('Mais de cinco anos em suporte técnico, redes e sistemas — UNOPAR, ParaísoNet e Grupo Bringel, onde evoluí de técnico a analista de sistemas, com automações em Power Automate e sustentação de ERP. Aprendi como sistemas quebram na prática: latência, disponibilidade, permissões, o operacional real. Essa vivência hoje orienta como projeto código para produção.', 'Over five years in technical support, networking, and systems — UNOPAR, ParaísoNet, and Grupo Bringel, where I grew from technician to systems analyst, building Power Automate automations and supporting an ERP. I learned how systems actually break in practice: latency, availability, permissions, real-world operations. That experience now shapes how I design code for production.'), tags: ['Windows Server', 'Active Directory', 'GLPI', 'Power Automate', T('Redes', 'Networking')] },
   { year: '2021–2024', title: T('Tecnólogo em TI — Faculdade Wyden', 'IT Degree — Faculdade Wyden'), text: T('Transição formal de infraestrutura para desenvolvimento de software.', 'Formal transition from infrastructure to software development.'), tags: ['Java', 'SQL', T('Engenharia de Software', 'Software Engineering')] },
-  { year: '2024–2026', title: T('Desenvolvedor / Analista de Automação — ILHA Services', 'Developer / Automation Analyst — ILHA Services'), text: T('Primeira experiência com IA em produção: atendimento inteligente via WhatsApp + n8n + LLM integrado ao GLPI, e assistente processual sobre a API DataJud com resumos gerados por IA.', 'First experience with AI in production: intelligent WhatsApp support via n8n + LLM integrated with GLPI, and a case-tracking assistant built on the DataJud API with AI-generated summaries.'), tags: ['Node.js', 'Python', 'n8n', 'LLMs', 'Evolution API'] },
-  { year: '2025–2026', title: T('Pós-graduação — IA Aplicada · UNIPDS', 'Postgraduate — Applied AI · UNIPDS'), text: T('Engenharia de Software com foco em IA Aplicada. Aprofundando fundamentos para construir sistemas que incorporam IA de forma responsável, testável e auditável.', 'Software Engineering focused on Applied AI. Deepening the fundamentals to build systems that incorporate AI responsibly, testably, and auditably.'), tags: [T('Agentes', 'Agents'), 'RAG', 'MCP', 'LangGraph'] },
-  { year: T('Agora', 'Now'), title: T('Desenvolvedor de produtos próprios & consultor freelance', 'Building my own products & freelance consulting'), text: T('Construção de SaaS de ponta a ponta e prestação de consultoria em automação e IA para pequenos negócios. Estudando fine-tuning (QLoRA) e Model Context Protocol (MCP).', 'Building end-to-end SaaS products and providing automation and AI consulting for small businesses. Studying fine-tuning (QLoRA) and the Model Context Protocol (MCP).'), tags: [] },
+  { year: '2024–2026', title: T('Desenvolvedor / Analista de Automação — Compulab | C-LAB (SJAM)', 'Developer / Automation Analyst — Compulab | C-LAB (SJAM)'), text: T('Automação e integração de sistemas para a Justiça Federal do Amazonas. Atendimento inteligente via WhatsApp com n8n, LLMs e a API do GLPI, que reduziu a abertura de chamados de horas para segundos; assistente processual sobre a API DataJud com resumos gerados por IA; sistema de ponto eletrônico; e padronização de ambientes Linux, Windows e macOS em mais de 100 estações.', 'Automation and systems integration for the Federal Court of Amazonas. Intelligent WhatsApp support with n8n, LLMs, and the GLPI API, which cut ticket opening time from hours to seconds; a case-tracking assistant on the DataJud API with AI-generated summaries; an electronic time-clock system; and standardization of Linux, Windows, and macOS environments across 100+ workstations.'), tags: ['Node.js', 'Python', 'n8n', 'LLMs', 'GLPI', 'DataJud'] },
+  { year: '2025–2026', title: T('Pós-graduação — IA Aplicada · UNIPDS', 'Postgraduate — Applied AI · UNIPDS'), text: T('Engenharia de Software com foco em IA Aplicada, concluída recentemente. Aprofundei fundamentos para construir sistemas que incorporam IA de forma responsável, testável e auditável.', 'Software Engineering focused on Applied AI, recently completed. I deepened the fundamentals to build systems that incorporate AI responsibly, testably, and auditably.'), tags: [T('Agentes', 'Agents'), 'RAG', 'MCP', 'LangGraph'] },
+  { year: T('Agora', 'Now'), title: T('Desenvolvedor web — SCI Sistemas Contábeis', 'Web Developer — SCI Sistemas Contábeis'), text: T('Desde outubro de 2026 como desenvolvedor web, em Blumenau (SC). Em paralelo, sigo construindo produtos próprios de ponta a ponta e estudando fine-tuning (QLoRA) e Model Context Protocol (MCP).', 'Since October 2026 as a web developer in Blumenau, SC. On the side, I keep building end-to-end products of my own and studying fine-tuning (QLoRA) and the Model Context Protocol (MCP).'), tags: [] },
 ];
 
 // JSON entregue ao script do modal, já no idioma da página
@@ -42,19 +46,17 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
 <a class="skip-link" href="#main">{T('Pular para o conteúdo', 'Skip to content')}</a>
 <nav id="nav" aria-label={T('Navegação principal', 'Main navigation')}>
   <a class="logo" href={en ? '/en/' : '/'}>LEIRISSON<span>.</span>SOUZA</a>
-  <ul class="nav-links">
+  <ul class="nav-links" id="nav-links">
     <li><a href="#home">{T('Início', 'Home')}</a></li>
     <li><a href="#about">{T('Sobre', 'About')}</a></li>
     <li><a href="#stack">Stack</a></li>
     <li><a href="#projects">{T('Projetos', 'Projects')}</a></li>
     <li><a href="#roadmap">{T('Jornada', 'Journey')}</a></li>
+    <li><a href="#faq">FAQ</a></li>
     <li><a href="/blog/">Blog</a></li>
     <li><a href="#contact">{T('Contato', 'Contact')}</a></li>
   </ul>
-  <div class="nav-right">
-    <a id="lang-toggle" href={otherHref} hreflang={en ? 'pt-BR' : 'en'} lang={en ? 'pt-BR' : 'en'} title={T('Mudar para inglês', 'Switch to Portuguese')}><span>{en ? 'PT' : 'EN'}</span></a>
-    <button id="theme-toggle" type="button" title={T('Alternar tema', 'Toggle theme')} aria-label={T('Alternar tema', 'Toggle theme')}><span aria-hidden="true">◐</span></button>
-  </div>
+  <NavControls lang={lang} otherHref={otherHref} />
 </nav>
 
 <main id="main">
@@ -67,9 +69,13 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
       <p set:html={en
         ? 'I build APIs, automations, and AI-powered systems &mdash; from technical spec to deploy. I have roots in infrastructure, which makes me design systems thinking about how they run in <b>production</b>, not just how they work on my machine.'
         : 'Construo APIs, automações e sistemas com IA — do spec técnico ao deploy. Tenho raiz em infraestrutura, o que me faz projetar sistemas pensando em como rodam em <b>produção</b>, não apenas em como funcionam no meu computador.'} />
+      <div class="hero-proof" set:html={en
+        ? '<b>At the Federal Court of Amazonas</b>, I built an LLM-powered WhatsApp assistant that cut ticket opening time from hours to seconds.'
+        : '<b>Na Justiça Federal do Amazonas</b>, construí um atendimento com LLM via WhatsApp que reduziu a abertura de chamados de horas para segundos.'} />
       <div class="hero-cta">
         <a href="#contact" class="btn btn-solid">{T('Falar comigo →', 'Get in touch →')}</a>
         <a href="#projects" class="btn btn-outline">{T('◎ Ver projetos', '◎ View projects')}</a>
+        <a href="/Leirisson-Souza-CV.pdf" class="btn btn-outline" download>{T('↓ Currículo (PDF)', '↓ Résumé (PDF · PT)')}</a>
       </div>
     </div>
     <div class="hero-photos">
@@ -97,38 +103,39 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
       <h2 class="about-lead" set:html={en
         ? 'I&rsquo;m a backend developer focused on applied AI &mdash; LLMs, agents, and systems that need to <b>actually run</b>.'
         : 'Sou desenvolvedor backend com foco em IA aplicada — LLMs, agentes e sistemas que precisam <b>rodar de verdade</b>.'} />
-      <p>{T('Atuo como desenvolvedor backend júnior e consultor de TI. Minha trajetória começou em suporte e infraestrutura (ILHA Services na Justiça Federal‑SJAM, Grupo Bringel, ParaísoNet), passou por desenvolvimento full stack e hoje está focada em construir sistemas que integram LLMs de forma prática e auditável.', 'I work as a junior backend developer and IT consultant. My path started in support and infrastructure (ILHA Services at the Federal Court‑SJAM, Grupo Bringel, ParaísoNet), moved through full stack development, and is now focused on building systems that integrate LLMs in a practical, auditable way.')}</p>
-      <p>{T('Desenvolvo produtos próprios de ponta a ponta — SaaS de cobrança, gestão de licenças empresariais, plataforma de recrutamento com IA, treino de dicção com feedback de LLM. Estou concluindo pós-graduação em Engenharia de Software com foco em IA Aplicada (UNIPDS) e valorizo transparência direta, código testável e aprendizado contínuo mais que qualquer framework da moda.', 'I build my own products end-to-end — billing SaaS, enterprise license management, an AI-powered recruitment platform, dictation training with LLM feedback. I’m finishing a postgraduate degree in Software Engineering focused on Applied AI (UNIPDS), and I value direct transparency, testable code, and continuous learning more than any trendy framework.')}</p>
+      <p>{T('Sou desenvolvedor backend e, desde outubro de 2026, desenvolvedor web na SCI Sistemas Contábeis, em Blumenau (SC). Minha trajetória começou em suporte e infraestrutura (UNOPAR, ParaísoNet, Grupo Bringel), passou pela automação e IA na Justiça Federal do Amazonas (SJAM) e hoje está focada em construir sistemas que integram LLMs de forma prática e auditável.', 'I’m a backend developer and, since October 2026, a web developer at SCI Sistemas Contábeis in Blumenau, SC. My path started in support and infrastructure (UNOPAR, ParaísoNet, Grupo Bringel), moved through automation and AI at the Federal Court of Amazonas (SJAM), and is now focused on building systems that integrate LLMs in a practical, auditable way.')}</p>
+      <p>{T('Desenvolvo produtos próprios de ponta a ponta — SaaS de cobrança, gestão de licenças empresariais, plataforma de recrutamento com IA, treino de dicção com feedback de LLM. Concluí recentemente a pós-graduação em Engenharia de Software com foco em IA Aplicada (UNIPDS) e valorizo transparência direta, código testável e aprendizado contínuo mais que qualquer framework da moda.', 'I build my own products end-to-end — billing SaaS, enterprise license management, an AI-powered recruitment platform, dictation training with LLM feedback. I recently completed a postgraduate degree in Software Engineering focused on Applied AI (UNIPDS), and I value direct transparency, testable code, and continuous learning more than any trendy framework.')}</p>
       <a href="#contact" class="read-more">{T('Versão completa →', 'Full version →')}</a>
     </div>
   </div>
 </section>
 
-<div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
-
 <section class="section" id="stack">
   <div class="wrap">
     <div class="section-tag reveal">[002]</div>
     <h2 class="section-title reveal">Stack</h2>
+    <p class="stack-legend reveal">{T('O número indica em quantos projetos do portfólio a tecnologia é usada.', 'The number shows how many portfolio projects use each technology.')}</p>
     {stack.map((cat, i) => (
       <div class="stack-cat reveal">
         <div class="stack-cat-head"><span class="stack-num mono">{String(i + 1).padStart(2, '0')}</span><h3>{cat.title}</h3></div>
         <ul class="pills">
-          {cat.items.map(([icon, label]) => (
-            <li class="pill">
-              {icon === 'spark'
-                ? <svg class="pill-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d={sparkPath}/></svg>
-                : <Icon slug={icon} />}
-              {label}
-            </li>
-          ))}
+          {cat.items.map(([icon, label]) => {
+            const n = usage(label);
+            return (
+              <li class:list={['pill', { 'pill--core': n >= 3 }]} title={n ? T(`Usado em ${n} ${n === 1 ? 'projeto' : 'projetos'} do portfólio`, `Used in ${n} portfolio ${n === 1 ? 'project' : 'projects'}`) : undefined}>
+                {icon === 'spark'
+                  ? <svg class="pill-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d={sparkPath}/></svg>
+                  : <Icon slug={icon} />}
+                {label}
+                {n > 0 && <span class="pill-count" aria-hidden="true">×{n}</span>}
+              </li>
+            );
+          })}
         </ul>
       </div>
     ))}
   </div>
 </section>
-
-<div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
 
 <section class="section" id="projects">
  <div class="projects-track" id="projects-track">
@@ -148,7 +155,7 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
       return (
         <article class:list={['project-card', 'reveal', { 'project-card--placeholder': !p.image }]} data-project={p.slug}>
           {p.image
-            ? <img class="project-card-img" src={imgSrc(p.image, 1600)} srcset={imgSrcset(p.image)} sizes="(max-width: 860px) 82vw, 64vw" alt={`${t.name} — ${t.subtitle}`} loading="lazy" width="1600" height="765" decoding="async">
+            ? <img class="project-card-img" src={imgSrc(p.image, 1600)} srcset={imgSrcset(p.image)} sizes="(max-width: 860px) 82vw, 64vw" alt={coverAlt(lang, t.name, t.subtitle, p.cover)} loading="lazy" width="1600" height="1000" decoding="async">
             : <div class="project-card-img project-card-img--placeholder"><span class="project-card-placeholder-mark" aria-hidden="true">{p.initials}</span><span class="project-card-soon">{T('Screenshot em breve', 'Screenshot coming soon')}</span></div>}
           <div class="project-card-scrim"></div>
           <div class="project-card-index mono">{String(i + 1).padStart(2, '0')}</div>
@@ -196,8 +203,6 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
 </div>
 <script type="application/json" id="projects-data" set:html={JSON.stringify(modalData)} />
 
-<div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
-
 <section class="section" id="roadmap">
   <div class="wrap">
     <div class="section-tag reveal">[004]</div>
@@ -220,13 +225,13 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
   </div>
 </section>
 
-<Faq lang={lang} />
+<Faq lang={lang} tag="[005]" />
 
 <div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
 
 <section class="section" id="contact">
   <div class="wrap contact-inner">
-    <div class="section-tag reveal">[005]</div>
+    <div class="section-tag reveal">[006]</div>
     <h2 class="contact-title reveal">{T('Contato', 'Contact')}</h2>
     <p class="contact-sub reveal">{T('Aberto para novos projetos, vagas backend/IA ou consultoria em automação.', 'Open to new projects, backend/AI roles, or automation consulting.')}</p>
     <p class="contact-sub reveal">{T('Respondo em até 24h. WhatsApp costuma ser mais rápido.', 'I reply within 24h. WhatsApp is usually faster.')}</p>
@@ -240,11 +245,4 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
 </section>
 </main>
 
-<footer class="site-footer wrap">
-  <div class="footer-copy mono">{T('© 2026 Leirisson Souza. Todos os direitos reservados.', '© 2026 Leirisson Souza. All rights reserved.')}</div>
-  <div class="footer-links">
-    <a href="/blog/">Blog</a>
-    <a href="https://www.linkedin.com/in/leirisson-souza" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a href="https://github.com/leirisson" target="_blank" rel="noopener noreferrer">GitHub</a>
-  </div>
-</footer>
+<Footer lang={lang} />

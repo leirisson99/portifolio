@@ -13,6 +13,8 @@ export interface Project {
   slug: string;
   /** Caminho-base em /public sem sufixo (gera -800.webp/-1600.webp); null = placeholder */
   image: string | null;
+  /** 'diagram' = capa gerada (scripts/gen-covers.mjs); troque por 'screenshot' ao usar print real */
+  cover: 'screenshot' | 'diagram';
   initials: string;
   repo: string | null;
   /** Stack curta exibida no card */
@@ -25,7 +27,8 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'cobracerta',
-    image: null,
+    image: '/projetos/cobracerta',
+    cover: 'diagram',
     initials: 'CC',
     repo: 'https://github.com/leirisson/sistema-cobranca',
     cardTag: 'Node.js · Fastify · Prisma · PostgreSQL · BullMQ',
@@ -61,7 +64,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'convoca',
-    image: null,
+    image: '/projetos/convoca',
+    cover: 'diagram',
     initials: 'CV',
     repo: 'https://github.com/leirisson/rh_inteligente',
     cardTag: 'Node.js · Fastify · LangGraph · Evolution API',
@@ -98,6 +102,7 @@ export const projects: Project[] = [
   {
     slug: 'sgi',
     image: '/projetos/sgi',
+    cover: 'screenshot',
     initials: 'SG',
     repo: 'https://github.com/leirisson/sistema-de-documentacao',
     cardTag: 'Node.js · Fastify · Prisma · PostgreSQL',
@@ -133,7 +138,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'kabru',
-    image: null,
+    image: '/projetos/kabru',
+    cover: 'diagram',
     initials: 'KB',
     repo: 'https://github.com/leirisson/kabru-sistema',
     cardTag: 'Next.js · Prisma · PostgreSQL · OpenAI',
@@ -167,7 +173,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'grafy',
-    image: null,
+    image: '/projetos/grafy',
+    cover: 'diagram',
     initials: 'GF',
     repo: 'https://github.com/leirisson/Gr-fy',
     cardTag: 'Node.js · Fastify · LangGraph · Anthropic API',
@@ -204,6 +211,7 @@ export const projects: Project[] = [
   {
     slug: 'barberxp',
     image: '/projetos/barberxp',
+    cover: 'screenshot',
     initials: 'BX',
     repo: null,
     cardTag: 'Fastify · Next.js 16 · Prisma · PostgreSQL',
@@ -240,6 +248,7 @@ export const projects: Project[] = [
   {
     slug: 'voxmaster',
     image: '/projetos/voxmaster',
+    cover: 'screenshot',
     initials: 'VM',
     repo: null,
     cardTag: 'LangGraph · OpenAI · Next.js 15 · PostgreSQL',
