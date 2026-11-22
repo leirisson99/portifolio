@@ -1,0 +1,241 @@
+---
+import { projects } from '../data/projects';
+
+interface Props { lang: 'pt' | 'en'; }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const T = (pt: string, e: string) => (en ? e : pt);
+const otherHref = en ? '/' : '/en/';
+
+const marqueeValues = en
+  ? ['RADICAL TRANSPARENCY', 'TECHNICAL PRAGMATISM', 'CONTINUOUS LEARNING', 'SOLID ARCHITECTURE', 'AI AS A TOOL', 'SUSTAINABLE CODE']
+  : ['TRANSPARÊNCIA RADICAL', 'PRAGMATISMO TÉCNICO', 'APRENDIZADO CONTÍNUO', 'ARQUITETURA SÓLIDA', 'IA COMO FERRAMENTA', 'CÓDIGO SUSTENTÁVEL'];
+const marquee = [...marqueeValues, ...marqueeValues];
+
+// icon: slug do simpleicons | 'spark' (ícone genérico)
+const stack = [
+  { title: 'Backend', items: [['nodedotjs', 'Node.js'], ['fastify', 'Fastify'], ['openjdk', 'Java'], ['springboot', 'Spring Boot'], ['python', 'Python']] },
+  { title: T('IA & Automação', 'AI & Automation'), items: [['spark', 'LLMs'], ['spark', T('Agentes de IA', 'AI Agents')], ['spark', 'LangChain'], ['spark', 'LangGraph'], ['spark', 'RAG'], ['spark', 'MCP'], ['spark', 'Whisper'], ['n8n', 'n8n'], ['whatsapp', 'Evolution API']] },
+  { title: T('Dados', 'Data'), items: [['postgresql', 'PostgreSQL'], ['prisma', 'Prisma'], ['redis', 'Redis'], ['spark', 'BullMQ'], ['spark', 'pgvector']] },
+  { title: 'Frontend', items: [['nextdotjs', 'Next.js'], ['react', 'React'], ['typescript', 'TypeScript']] },
+  { title: 'Infra & DevOps', items: [['docker', 'Docker'], ['git', 'Git'], ['githubactions', 'GitHub Actions']] },
+];
+
+const timeline = [
+  { year: '2016–2020', title: T('IFAM — Campus Coari', 'IFAM — Coari Campus'), text: T('Ensino Médio Integrado ao Técnico em Informática. Primeiro contato estruturado com lógica, redes e disciplina de estudo — base técnica que carrego até hoje.', 'Technical high school integrated with a degree in Information Technology. My first structured contact with logic, networking, and study discipline — a technical foundation I still carry today.'), tags: [] },
+  { year: '2019–2024', title: T('Suporte & Infraestrutura de TI', 'IT Support & Infrastructure'), text: T('Cinco anos em suporte técnico, redes e infraestrutura — UNOPAR, ParaísoNet, Grupo Bringel. Aprendi como sistemas quebram na prática: latência, disponibilidade, permissões, o operacional real. Essa vivência hoje orienta como projeto código para produção.', 'Five years in technical support, networking, and infrastructure — UNOPAR, ParaísoNet, Grupo Bringel. I learned how systems actually break in practice: latency, availability, permissions, real-world operations. That experience now shapes how I design code for production.'), tags: ['Windows Server', 'Active Directory', 'GLPI', T('Redes', 'Networking')] },
+  { year: '2021–2024', title: T('Tecnólogo em TI — Faculdade Wyden', 'IT Degree — Faculdade Wyden'), text: T('Transição formal de infraestrutura para desenvolvimento de software.', 'Formal transition from infrastructure to software development.'), tags: ['Java', 'SQL', T('Engenharia de Software', 'Software Engineering')] },
+  { year: '2024–2026', title: T('Desenvolvedor / Analista de Automação — ILHA Services', 'Developer / Automation Analyst — ILHA Services'), text: T('Primeira experiência com IA em produção: atendimento inteligente via WhatsApp + n8n + LLM integrado ao GLPI, e assistente processual sobre a API DataJud com resumos gerados por IA.', 'First experience with AI in production: intelligent WhatsApp support via n8n + LLM integrated with GLPI, and a case-tracking assistant built on the DataJud API with AI-generated summaries.'), tags: ['Node.js', 'Python', 'n8n', 'LLMs', 'Evolution API'] },
+  { year: '2025–2026', title: T('Pós-graduação — IA Aplicada · UNIPDS', 'Postgraduate — Applied AI · UNIPDS'), text: T('Engenharia de Software com foco em IA Aplicada. Aprofundando fundamentos para construir sistemas que incorporam IA de forma responsável, testável e auditável.', 'Software Engineering focused on Applied AI. Deepening the fundamentals to build systems that incorporate AI responsibly, testably, and auditably.'), tags: [T('Agentes', 'Agents'), 'RAG', 'MCP', 'LangGraph'] },
+  { year: T('Agora', 'Now'), title: T('Desenvolvedor de produtos próprios & consultor freelance', 'Building my own products & freelance consulting'), text: T('Construção de SaaS de ponta a ponta e prestação de consultoria em automação e IA para pequenos negócios. Estudando fine-tuning (QLoRA) e Model Context Protocol (MCP).', 'Building end-to-end SaaS products and providing automation and AI consulting for small businesses. Studying fine-tuning (QLoRA) and the Model Context Protocol (MCP).'), tags: [] },
+];
+
+// JSON entregue ao script do modal, já no idioma da página
+const modalData = Object.fromEntries(
+  projects.map((p) => [p.slug, { image: p.image, repo: p.repo, tags: p.tags, ...p[lang] }]),
+);
+const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
+---
+<nav id="nav" aria-label={T('Navegação principal', 'Main navigation')}>
+  <a class="logo" href={en ? '/en/' : '/'}>LEIRISSON<span>.</span>SOUZA</a>
+  <ul class="nav-links">
+    <li><a href="#home">{T('Início', 'Home')}</a></li>
+    <li><a href="#about">{T('Sobre', 'About')}</a></li>
+    <li><a href="#stack">Stack</a></li>
+    <li><a href="#projects">{T('Projetos', 'Projects')}</a></li>
+    <li><a href="#roadmap">{T('Jornada', 'Journey')}</a></li>
+    <li><a href="#contact">{T('Contato', 'Contact')}</a></li>
+  </ul>
+  <div class="nav-right">
+    <a id="lang-toggle" href={otherHref} hreflang={en ? 'pt-BR' : 'en'} lang={en ? 'pt-BR' : 'en'} title={T('Mudar para inglês', 'Switch to Portuguese')}><span>{en ? 'PT' : 'EN'}</span></a>
+    <button id="theme-toggle" type="button" title={T('Alternar tema', 'Toggle theme')} aria-label={T('Alternar tema', 'Toggle theme')}><span aria-hidden="true">◐</span></button>
+  </div>
+</nav>
+
+<main>
+<section class="hero" id="home">
+  <canvas id="constellation" class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="hero-badge reveal-blur"><span class="dot"></span><span>{T('Disponível para novos projetos', 'Available for new projects')}</span></div>
+      <h1>LEIRISSON<br>SOUZA</h1>
+      <p set:html={en
+        ? 'I build APIs, automations, and AI-powered systems &mdash; from technical spec to deploy. I have roots in infrastructure, which makes me design systems thinking about how they run in <b>production</b>, not just how they work on my machine.'
+        : 'Construo APIs, automações e sistemas com IA — do spec técnico ao deploy. Tenho raiz em infraestrutura, o que me faz projetar sistemas pensando em como rodam em <b>produção</b>, não apenas em como funcionam no meu computador.'} />
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-solid">{T('Falar comigo →', 'Get in touch →')}</a>
+        <a href="#projects" class="btn btn-outline">{T('◎ Ver projetos', '◎ View projects')}</a>
+      </div>
+    </div>
+    <div class="hero-photos">
+      <div class="photo-col">
+        <div class="photo-track">
+          {[1, 2, 3, 1, 2, 3].map((n, i) => (
+            <div class="hero-photo"><img src={`/images/perfil${n}-web.jpg`} alt={i === 0 ? 'Leirisson Souza' : ''} aria-hidden={i === 0 ? undefined : 'true'} width="520" height="693" fetchpriority={i === 0 ? 'high' : undefined} loading={i === 0 ? undefined : 'lazy'} decoding="async"></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><div class="bar"></div>Scroll</div>
+</section>
+
+<div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
+
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <div class="about-name">Leirisson Souza<b>{T('Desenvolvedor Backend & IA Aplicada · Consultor de TI', 'Backend Developer & Applied AI · IT Consultant')}</b></div>
+    </div>
+    <div class="reveal">
+      <div class="section-tag">[001]</div>
+      <h2 class="about-lead" set:html={en
+        ? 'I&rsquo;m a backend developer focused on applied AI &mdash; LLMs, agents, and systems that need to <b>actually run</b>.'
+        : 'Sou desenvolvedor backend com foco em IA aplicada — LLMs, agentes e sistemas que precisam <b>rodar de verdade</b>.'} />
+      <p>{T('Atuo como desenvolvedor backend júnior e consultor de TI. Minha trajetória começou em suporte e infraestrutura (ILHA Services na Justiça Federal‑SJAM, Grupo Bringel, ParaísoNet), passou por desenvolvimento full stack e hoje está focada em construir sistemas que integram LLMs de forma prática e auditável.', 'I work as a junior backend developer and IT consultant. My path started in support and infrastructure (ILHA Services at the Federal Court‑SJAM, Grupo Bringel, ParaísoNet), moved through full stack development, and is now focused on building systems that integrate LLMs in a practical, auditable way.')}</p>
+      <p>{T('Desenvolvo produtos próprios de ponta a ponta — SaaS de cobrança, gestão de licenças empresariais, plataforma de recrutamento com IA, treino de dicção com feedback de LLM. Estou concluindo pós-graduação em Engenharia de Software com foco em IA Aplicada (UNIPDS) e valorizo transparência direta, código testável e aprendizado contínuo mais que qualquer framework da moda.', 'I build my own products end-to-end — billing SaaS, enterprise license management, an AI-powered recruitment platform, dictation training with LLM feedback. I’m finishing a postgraduate degree in Software Engineering focused on Applied AI (UNIPDS), and I value direct transparency, testable code, and continuous learning more than any trendy framework.')}</p>
+      <a href="#contact" class="read-more">{T('Versão completa →', 'Full version →')}</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
+
+<section class="section" id="stack">
+  <div class="wrap">
+    <div class="section-tag reveal">[002]</div>
+    <h2 class="section-title reveal">Stack</h2>
+    {stack.map((cat, i) => (
+      <div class="stack-cat reveal">
+        <div class="stack-cat-head"><span class="stack-num mono">{String(i + 1).padStart(2, '0')}</span><h3>{cat.title}</h3></div>
+        <ul class="pills">
+          {cat.items.map(([icon, label]) => (
+            <li class="pill">
+              {icon === 'spark'
+                ? <svg class="pill-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d={sparkPath}/></svg>
+                : <img class="pill-icon" src={`https://cdn.simpleicons.org/${icon}/a1a1a1`} width="16" height="16" alt="" loading="lazy">}
+              {label}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
+
+<section class="section" id="projects">
+ <div class="projects-track" id="projects-track">
+  <div class="projects-viewport" id="projects-viewport">
+  <div class="project-gallery reveal-group" id="project-gallery">
+    <div class="projects-info reveal">
+      <div class="section-tag">[003]</div>
+      <h2 class="section-title">{T('Projetos', 'Projects')}</h2>
+      <p class="projects-lead">{T('Uma seleção de produtos e experimentos construídos do zero — do spec técnico ao deploy.', 'A selection of products and experiments built from scratch — from technical spec to deploy.')}</p>
+      <div class="gallery-hint">
+        <span class="gallery-hint-track"><span class="gallery-hint-fill" id="gallery-fill"></span></span>
+        <span>{T('Role para explorar', 'Scroll to explore')}</span>
+      </div>
+    </div>
+    {projects.map((p, i) => {
+      const t = p[lang];
+      return (
+        <button type="button" class:list={['project-card', 'reveal', { 'project-card--placeholder': !p.image }]} data-project={p.slug} aria-haspopup="dialog">
+          {p.image
+            ? <img class="project-card-img" src={p.image} alt={`${t.name} — ${t.subtitle}`} loading="lazy" width="1600" height="1000" decoding="async">
+            : <div class="project-card-img project-card-img--placeholder"><span class="project-card-placeholder-mark" aria-hidden="true">{p.initials}</span><span class="project-card-soon">{T('Screenshot em breve', 'Screenshot coming soon')}</span></div>}
+          <div class="project-card-scrim"></div>
+          <div class="project-card-index mono">{String(i + 1).padStart(2, '0')}</div>
+          <div class="project-card-more" aria-hidden="true">{T('Ver detalhes →', 'View details →')}</div>
+          <div class="project-card-body">
+            <h3 class="project-card-name">{t.name}</h3>
+            <p class="project-card-desc">{t.desc}</p>
+            <div class="project-card-tag">{p.cardTag}</div>
+          </div>
+        </button>
+      );
+    })}
+    <a href="#contact" class="project-end">
+      <span class="project-end-word" aria-hidden="true">{T('Fim', 'End')}</span>
+      <span class="project-end-note" set:html={en ? '<b>That&rsquo;s it for now.</b>More projects coming soon — want to talk about the next one? →' : '<b>Por agora, é isso.</b>Mais projetos em breve — vamos conversar sobre o próximo? →'} />
+    </a>
+  </div>
+  <div class="projects-viewport-fade left" aria-hidden="true"></div>
+  <div class="projects-viewport-fade right" aria-hidden="true"></div>
+  </div>
+ </div>
+</section>
+
+<div class="modal-overlay" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+  <div class="modal-box">
+    <button type="button" class="modal-close" id="modal-close" aria-label={T('Fechar detalhes do projeto', 'Close project details')}>✕</button>
+    <div class="modal-media">
+      <img id="modal-img" src="" alt="" hidden>
+      <div class="modal-media-scrim"></div>
+      <div class="modal-media-caption">
+        <h3 id="modal-title" class="modal-title"></h3>
+        <p class="modal-subtitle" id="modal-subtitle"></p>
+      </div>
+    </div>
+    <div class="modal-content">
+      <span class="modal-label">{T('Sobre o projeto', 'About the project')}</span>
+      <p class="modal-intro" id="modal-intro"></p>
+      <ul class="modal-points" id="modal-points"></ul>
+      <span class="modal-label">{T('Tecnologias', 'Technologies')}</span>
+      <div class="modal-tags" id="modal-tags"></div>
+      <a class="modal-repo" id="modal-repo" href="#" target="_blank" rel="noopener noreferrer" hidden>{T('Ver repositório →', 'View repository →')}</a>
+    </div>
+  </div>
+</div>
+<script type="application/json" id="projects-data" set:html={JSON.stringify(modalData)} />
+
+<div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
+
+<section class="section" id="roadmap">
+  <div class="wrap">
+    <div class="section-tag reveal">[004]</div>
+    <h2 class="section-title reveal">{T('Jornada', 'Journey')}</h2>
+    <p class="roadmap-lead reveal">{T('O caminho de infraestrutura até desenvolvimento e IA aplicada — e o que aprendi em cada etapa.', 'The path from infrastructure to development and applied AI — and what I learned along the way.')}</p>
+    <div class="timeline">
+      {timeline.map((s, i) => (
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-card reveal">
+            <div class="tl-index mono">{String(i + 1).padStart(2, '0')}</div>
+            <div class="tl-year reveal-scale" aria-hidden="true">{s.year}</div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            {s.tags.length > 0 && <div class="tl-tags">{s.tags.map((tag) => <span>{tag}</span>)}</div>}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
+
+<section class="section" id="contact">
+  <div class="wrap contact-inner">
+    <div class="section-tag reveal">[005]</div>
+    <h2 class="contact-title reveal">{T('Contato', 'Contact')}</h2>
+    <p class="contact-sub reveal">{T('Aberto para novos projetos, vagas backend/IA ou consultoria em automação.', 'Open to new projects, backend/AI roles, or automation consulting.')}</p>
+    <p class="contact-sub reveal">{T('Respondo em até 24h. WhatsApp costuma ser mais rápido.', 'I reply within 24h. WhatsApp is usually faster.')}</p>
+    <div class="contact-rows reveal-group">
+      <div class="contact-row reveal"><span class="contact-label mono">{T('Enviar um e-mail', 'Send an email')}</span><a href="mailto:leirisson.ti@hotmail.com" class="contact-value">leirisson.ti@hotmail.com</a></div>
+      <div class="contact-row reveal"><span class="contact-label mono">WhatsApp</span><a href="https://wa.me/5592993129862" target="_blank" rel="noopener noreferrer" class="contact-value">+55 92 99312-9862</a></div>
+      <div class="contact-row reveal"><span class="contact-label mono">LinkedIn</span><a href="https://www.linkedin.com/in/leirisson-souza" target="_blank" rel="noopener noreferrer" class="contact-value">linkedin.com/in/leirisson-souza</a></div>
+      <div class="contact-row reveal"><span class="contact-label mono">GitHub</span><a href="https://github.com/leirisson" target="_blank" rel="noopener noreferrer" class="contact-value">github.com/leirisson</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer wrap">
+  <div class="footer-copy mono">{T('© 2026 Leirisson Souza. Todos os direitos reservados.', '© 2026 Leirisson Souza. All rights reserved.')}</div>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/leirisson-souza" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/leirisson" target="_blank" rel="noopener noreferrer">GitHub</a>
+  </div>
+</footer>

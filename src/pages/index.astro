@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Home from '../components/Home.astro';
+import { personLd, websiteLd } from '../data/seo';
+---
+<Base
+  lang="pt"
+  title="Leirisson Souza — Desenvolvedor Backend & IA Aplicada"
+  description="Desenvolvedor Backend com foco em IA Aplicada — LLMs, agentes, RAG e MCP. Construo APIs, automações e SaaS de ponta a ponta em Node.js, TypeScript, Python e Java/Spring."
+  path="/"
+  alternates={{ pt: '/', en: '/en/' }}
+  jsonLd={[personLd('pt'), websiteLd('pt')]}
+>
+  <Home lang="pt" />
+</Base>
