@@ -13,11 +13,11 @@ Backend: Node.js, Fastify, Java, Spring Boot, Python. IA e automação: LLMs, ag
 
 ## Trajetória
 - 2016–2020: IFAM Campus Coari — Ensino Médio Integrado ao Técnico em Informática.
-- 2019–2024: Suporte e infraestrutura de TI (UNOPAR, ParaísoNet, Grupo Bringel).
+- 2019–2025: Suporte, infraestrutura e automação de TI (UNOPAR, ParaísoNet, Grupo Bringel — de técnico a analista de sistemas; Power Automate, ERP).
 - 2021–2024: Tecnólogo em TI — Faculdade Wyden.
-- 2024–2026: Desenvolvedor / Analista de Automação — ILHA Services (WhatsApp + n8n + LLM integrado ao GLPI; assistente processual sobre a API DataJud).
-- 2025–2026: Pós-graduação em Engenharia de Software com foco em IA Aplicada — UNIPDS.
-- Atualmente: produtos próprios (SaaS) e consultoria freelance em automação e IA.
+- 2024–2026: Desenvolvedor / Analista de Automação — Compulab | C-LAB (Justiça Federal do Amazonas, SJAM): atendimento via WhatsApp + n8n + LLM integrado ao GLPI (abertura de chamados de horas para segundos); assistente processual sobre a API DataJud; ponto eletrônico; padronização de 100+ estações.
+- 2025–2026: Pós-graduação em Engenharia de Software com foco em IA Aplicada — UNIPDS (concluída recentemente).
+- Desde outubro de 2026: Desenvolvedor web — SCI Sistemas Contábeis (Blumenau, SC). Em paralelo, produtos próprios e estudo de fine-tuning (QLoRA) e MCP.
 
 ## Projetos
 ${projects
