@@ -1,0 +1,22 @@
+---
+import { homePath } from '../data/paths';
+interface Props { lang: 'pt' | 'en'; otherHref?: string; }
+const { lang, otherHref } = Astro.props;
+const en = lang === 'en';
+const T = (pt: string, e: string) => (en ? e : pt);
+const h = homePath(lang);
+---
+<a class="skip-link" href="#main">{T('Pular para o conteúdo', 'Skip to content')}</a>
+<nav id="nav" class="scrolled" aria-label={T('Navegação principal', 'Main navigation')}>
+  <a class="logo" href={h}>LEIRISSON<span>.</span>SOUZA</a>
+  <ul class="nav-links">
+    <li><a href={`${h}#about`}>{T('Sobre', 'About')}</a></li>
+    <li><a href={`${h}#projects`}>{T('Projetos', 'Projects')}</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href={`${h}#contact`}>{T('Contato', 'Contact')}</a></li>
+  </ul>
+  <div class="nav-right">
+    {otherHref && <a id="lang-toggle" href={otherHref} hreflang={en ? 'pt-BR' : 'en'} lang={en ? 'pt-BR' : 'en'}><span>{en ? 'PT' : 'EN'}</span></a>}
+    <button id="theme-toggle" type="button" title={T('Alternar tema', 'Toggle theme')} aria-label={T('Alternar tema', 'Toggle theme')}><span aria-hidden="true">◐</span></button>
+  </div>
+</nav>

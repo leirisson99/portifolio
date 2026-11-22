@@ -1,0 +1,50 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SubNav from '../../components/SubNav.astro';
+import { getPosts, readingTime, fmtDate } from '../../data/blog';
+import { personLd, breadcrumbLd } from '../../data/seo';
+import { SITE } from '../../../astro.config.mjs';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const path = `/blog/${post.id}/`;
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  dateModified: (post.data.updated ?? post.data.date).toISOString(),
+  inLanguage: 'pt-BR',
+  mainEntityOfPage: `${SITE}${path}`,
+  image: `${SITE}/og.png`,
+  keywords: post.data.tags.join(', '),
+  author: { '@id': `${SITE}/#person` },
+  publisher: { '@id': `${SITE}/#person` },
+};
+---
+<Base
+  lang="pt"
+  title={`${post.data.title} | Leirisson Souza`}
+  description={post.data.description}
+  path={path}
+  alternates={{ pt: path, en: path }}
+  jsonLd={[personLd('pt'), articleLd, breadcrumbLd([['Início', '/'], ['Blog', '/blog/'], [post.data.title, path]])]}
+>
+  <SubNav lang="pt" />
+  <main id="main" class="page">
+    <article class="wrap page-narrow">
+      <div class="crumbs"><a href="/">Início</a> / <a href="/blog/">Blog</a></div>
+      <h1 style="font-size:clamp(30px,4.6vw,54px);text-transform:none;letter-spacing:-.03em;line-height:1.08">{post.data.title}</h1>
+      <p class="page-sub"><time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date)}</time> · {readingTime(post.body ?? '')} min de leitura · Leirisson Souza</p>
+      <div class="prose"><Content /></div>
+      {post.data.tags.length > 0 && <div class="tl-tags post-tags">{post.data.tags.map((t) => <span>{t}</span>)}</div>}
+      <div class="page-actions"><a class="btn btn-outline" href="/#contact">Quer conversar sobre isso? Fale comigo →</a></div>
+    </article>
+  </main>
+  <footer class="site-footer wrap"><div class="footer-copy mono">© 2026 Leirisson Souza.</div></footer>
+</Base>

@@ -1,0 +1,71 @@
+---
+import '@fontsource-variable/syne';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/inter/wght-italic.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/global.css';
+import { SITE } from '../../astro.config.mjs';
+
+interface Props {
+  lang: 'pt' | 'en';
+  title: string;
+  description: string;
+  /** Caminho desta página na versão atual, ex.: "/" ou "/en/" */
+  path: string;
+  /** Caminhos equivalentes por idioma, para hreflang */
+  alternates: { pt: string; en: string };
+  jsonLd?: object[];
+}
+const { lang, title, description, path, alternates, jsonLd = [] } = Astro.props;
+const canonical = new URL(path, SITE).href;
+const ogImage = new URL('/og.png', SITE).href;
+const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION;
+const bing = import.meta.env.PUBLIC_BING_VERIFICATION;
+const locale = lang === 'en' ? 'en_US' : 'pt_BR';
+---
+<!DOCTYPE html>
+<html lang={lang === 'en' ? 'en' : 'pt-BR'}>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="author" content="Leirisson Souza">
+<meta name="theme-color" content="#0a0a0a">
+{gsc && <meta name="google-site-verification" content={gsc}>}
+{bing && <meta name="msvalidate.01" content={bing}>}
+<link rel="canonical" href={canonical}>
+<link rel="alternate" hreflang="pt-BR" href={new URL(alternates.pt, SITE).href}>
+<link rel="alternate" hreflang="en" href={new URL(alternates.en, SITE).href}>
+<link rel="alternate" hreflang="x-default" href={new URL(alternates.pt, SITE).href}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="sitemap" href="/sitemap-index.xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Leirisson Souza">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:locale" content={locale}>
+<meta property="og:locale:alternate" content={lang === 'en' ? 'pt_BR' : 'en_US'}>
+<meta property="og:image" content={ogImage}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content={title}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={ogImage}>
+
+<noscript><style>.reveal,.reveal-scale,.reveal-blur,.reveal-clip{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}</style></noscript>
+{jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+</head>
+<body data-theme="dark">
+<slot />
+<script>
+  import '../scripts/main.js';
+</script>
+</body>
+</html>
