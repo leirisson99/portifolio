@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import SubNav from '../../components/SubNav.astro';
+import Footer from '../../components/Footer.astro';
+import { personLd, serviceLd, faqLdFrom, breadcrumbLd } from '../../data/seo';
+import { cities, cityPath, serviceFaq, SERVICE_PATH, whatsappMsg } from '../../data/services';
+
+export function getStaticPaths() {
+  return cities.map((c) => ({ params: { cidade: c.slug }, props: { city: c } }));
+}
+const { city } = Astro.props;
+const path = cityPath(city.slug);
+const faqItems: [string, string][] = [city.faq, serviceFaq[1], serviceFaq[2]];
+const others = cities.filter((c) => c.slug !== city.slug);
+---
+<Base
+  lang="pt"
+  title={`Chatbot para Empresas em ${city.name} (SC) | Leirisson Souza`}
+  description={`Consultoria de TI para implantar chatbot com IA e WhatsApp em ${city.name}, SC: casos de uso por setor, integração com ERP e CRM e acompanhamento. Atendimento remoto.`}
+  path={path}
+  alternates={{ pt: path, en: path }}
+  jsonLd={[personLd('pt'), serviceLd(city), faqLdFrom(faqItems), breadcrumbLd([['Início', '/'], ['Consultoria de chatbot', SERVICE_PATH], [city.name, path]])]}
+>
+  <SubNav lang="pt" />
+  <main id="main" class="page">
+    <article class="wrap page-narrow">
+      <div class="crumbs"><a href="/">Início</a> / <a href={SERVICE_PATH}>Consultoria de chatbot</a> / {city.name}</div>
+      <h1 style="font-size:clamp(32px,5vw,60px);text-transform:none;letter-spacing:-.03em;line-height:1.05">Chatbot para empresas em {city.name}</h1>
+      <p class="page-sub">Consultoria de TI · Chatbot com IA · WhatsApp</p>
+
+      <p class="page-lead">{city.intro}</p>
+      <p class="prose">Sou consultor de implantação de chatbots: diagnostico o atendimento, desenho o fluxo, integro ao WhatsApp e aos sistemas da empresa e acompanho os resultados. Conheça o <a href={SERVICE_PATH}>serviço completo</a>.</p>
+
+      <h2>Setores que atendo em {city.name}</h2>
+      <div class="modal-tags">{city.sectors.map((s) => <span>{s}</span>)}</div>
+
+      <h2>Onde um chatbot ajuda em {city.name}</h2>
+      <ul class="modal-points">
+        {city.useCases.map((u) => <li><strong>{u.title}:</strong> {u.text}</li>)}
+      </ul>
+
+      <h2>Perguntas frequentes</h2>
+      <div class="faq-list">
+        {faqItems.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+
+      <div class="page-actions">
+        <a class="btn btn-solid" href={whatsappMsg(`Olá! Tenho uma empresa em ${city.name} e quero conversar sobre um chatbot.`)} target="_blank" rel="noopener noreferrer">Falar no WhatsApp →</a>
+      </div>
+
+      <h2>Outras cidades</h2>
+      <ul class="related">
+        {others.map((c) => <li><a href={cityPath(c.slug)}><b>{c.name}</b><span>{c.sectors.slice(0, 2).join(' · ')}</span></a></li>)}
+      </ul>
+    </article>
+  </main>
+  <Footer lang="pt" />
+</Base>

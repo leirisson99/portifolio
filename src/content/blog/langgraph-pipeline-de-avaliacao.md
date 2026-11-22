@@ -3,7 +3,7 @@ title: "Como modelar um pipeline de avaliação com IA como grafo de estados (La
 description: "Transcrição, score técnico, feedback de LLM e regras de progressão como nós independentes e testáveis — a arquitetura que usei no VoxMaster."
 date: 2026-11-22
 tags: ["LangGraph", "Agentes", "Arquitetura", "LLMs"]
-draft: true
+draft: false
 ---
 
 **Resposta curta:** quando um fluxo de IA tem etapas determinísticas e etapas com LLM, modelá-lo como um grafo de estados (em vez de uma função longa) deixa cada etapa independente, testável e com roteamento explícito. Foi assim que estruturei o pipeline de avaliação do [VoxMaster](/projetos/voxmaster/), uma plataforma de treino de dicção gamificado.

@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import SubNav from '../../components/SubNav.astro';
+import Footer from '../../components/Footer.astro';
+import { personLd, serviceLd, faqLdFrom, breadcrumbLd } from '../../data/seo';
+import { cities, cityPath, serviceFaq, SERVICE_PATH, whatsappMsg } from '../../data/services';
+---
+<Base
+  lang="pt"
+  title="Consultor de Chatbot e IA em Santa Catarina | Leirisson Souza"
+  description="Consultoria de TI para implantação de chatbots com IA e WhatsApp em Santa Catarina: diagnóstico, integração com ERP/CRM e acompanhamento. Atendimento remoto."
+  path={SERVICE_PATH}
+  alternates={{ pt: SERVICE_PATH, en: SERVICE_PATH }}
+  jsonLd={[personLd('pt'), serviceLd(), faqLdFrom(serviceFaq), breadcrumbLd([['Início', '/'], ['Consultoria de chatbot', SERVICE_PATH]])]}
+>
+  <SubNav lang="pt" />
+  <main id="main" class="page">
+    <article class="wrap page-narrow">
+      <div class="crumbs"><a href="/">Início</a> / Consultoria de chatbot</div>
+      <h1 style="font-size:clamp(32px,5vw,60px);text-transform:none;letter-spacing:-.03em;line-height:1.05">Consultoria e implantação de chatbots em Santa Catarina</h1>
+      <p class="page-sub">Chatbot com IA · WhatsApp · Integração com ERP e CRM</p>
+
+      <p class="page-lead"><strong>Resposta curta:</strong> eu ajudo empresas de Santa Catarina a colocar um chatbot no ar do jeito certo: entendo o seu atendimento, desenho o que o bot responde, integro aos seus sistemas e acompanho os resultados depois do lançamento. O trabalho é remoto e o foco é WhatsApp.</p>
+
+      <div class="page-actions" style="margin-top:0">
+        <a class="btn btn-solid" href={whatsappMsg('Olá! Vi o site e quero conversar sobre um chatbot para a minha empresa.')} target="_blank" rel="noopener noreferrer">Falar no WhatsApp →</a>
+        <a class="btn btn-outline" href="/#contact">Outros contatos</a>
+      </div>
+
+      <h2>O que eu entrego</h2>
+      <ul class="modal-points">
+        <li><strong>Diagnóstico do atendimento:</strong> levanto as perguntas mais frequentes, os gargalos e o que vale automatizar primeiro.</li>
+        <li><strong>Desenho do fluxo:</strong> defino o que o bot responde sozinho, o que exige dados do seu sistema e quando passa para uma pessoa.</li>
+        <li><strong>Implementação:</strong> chatbot no WhatsApp com regras, IA (LLMs e RAG sobre os seus documentos) ou os dois, conforme o caso.</li>
+        <li><strong>Integrações:</strong> ERP, CRM, planilhas, sistemas de chamados e agenda, por API ou n8n.</li>
+        <li><strong>Acompanhamento:</strong> leitura das conversas reais, ajustes de respostas e medição do que o bot resolve.</li>
+      </ul>
+
+      <h2>Como funciona</h2>
+      <ol class="modal-points" style="counter-reset:s">
+        <li><strong>1. Conversa inicial:</strong> entendo o seu negócio e o volume de atendimento.</li>
+        <li><strong>2. Proposta com escopo fechado:</strong> fluxos, integrações, prazo e custos de operação (API do WhatsApp e modelo de linguagem).</li>
+        <li><strong>3. Construção e testes:</strong> validação com a sua equipe usando conversas reais.</li>
+        <li><strong>4. Lançamento e ajustes:</strong> entra em produção e é refinado com o que os clientes realmente perguntam.</li>
+      </ol>
+
+      <h2>Experiência prática com chatbots e IA</h2>
+      <p class="prose">Na Justiça Federal do Amazonas (SJAM), construí um atendimento inteligente via WhatsApp com n8n e um LLM integrado ao GLPI, que reduziu a abertura de chamados de horas para segundos. Também desenvolvi um assistente de acompanhamento processual sobre a API DataJud, com resumos gerados por IA. Meus produtos próprios usam agentes de LLM orquestrados com LangGraph. Veja os <a href="/#projects">projetos</a> e a <a href="/#roadmap">trajetória</a>.</p>
+
+      <h2>Cidades atendidas</h2>
+      <p class="prose">Atendo todo o estado, com reuniões por vídeo. Veja como o chatbot se aplica ao mercado de cada região:</p>
+      <ul class="related">
+        {cities.map((c) => <li><a href={cityPath(c.slug)}><b>{c.name}</b><span>{c.sectors.slice(0, 3).join(' · ')}</span></a></li>)}
+      </ul>
+
+      <h2>Perguntas frequentes</h2>
+      <div class="faq-list">
+        {serviceFaq.map(([q, a]) => <details class="faq-item"><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+
+      <div class="page-actions">
+        <a class="btn btn-solid" href={whatsappMsg('Olá! Quero um orçamento de chatbot para a minha empresa.')} target="_blank" rel="noopener noreferrer">Pedir uma conversa →</a>
+      </div>
+    </article>
+  </main>
+  <Footer lang="pt" />
+</Base>

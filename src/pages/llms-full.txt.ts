@@ -2,11 +2,17 @@ import { projects } from '../data/projects';
 import { projectPath } from '../data/paths';
 import { faq } from '../data/seo';
 import { SITE } from '../../astro.config.mjs';
+import { cities, cityPath, serviceFaq } from '../data/services';
 
 export const GET = () => {
   const body = `# Leirisson Souza — conteúdo completo
 
 Desenvolvedor Backend com foco em IA Aplicada. Contato: leirisson.ti@hotmail.com · https://www.linkedin.com/in/leirisson-souza · https://github.com/leirisson
+
+## Serviço: consultoria e implantação de chatbots em Santa Catarina
+Consultoria de TI para implantação de chatbots com IA e WhatsApp: diagnóstico do atendimento, desenho do fluxo, integração com ERP/CRM e acompanhamento. Atendimento remoto para todo o estado. Página: ${SITE}/consultoria-chatbot/
+Cidades: ${cities.map((c) => `${c.name} (${SITE}${cityPath(c.slug)})`).join('; ')}.
+${serviceFaq.map(([q, a]) => `- **${q}** ${a}`).join('\n')}
 
 ## Stack
 Backend: Node.js, Fastify, Java, Spring Boot, Python. IA e automação: LLMs, agentes de IA, LangChain, LangGraph, RAG, MCP, Whisper, n8n, Evolution API. Dados: PostgreSQL, Prisma, Redis, BullMQ, pgvector. Frontend: Next.js, React, TypeScript. Infra: Docker, Git, GitHub Actions.

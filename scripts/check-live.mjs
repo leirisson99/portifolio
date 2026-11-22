@@ -5,7 +5,7 @@ let fails = 0;
 const ok = (c, msg) => { console.log(`${c ? '✓' : '✗'} ${msg}`); if (!c) fails++; };
 const get = async (p) => { const r = await fetch(base + p, { redirect: 'manual' }); return { r, t: await r.text() }; };
 
-const pages = ['/', '/en/', '/blog/', '/projetos/voxmaster/', '/en/projects/voxmaster/'];
+const pages = ['/', '/en/', '/blog/', '/projetos/voxmaster/', '/en/projects/voxmaster/', '/consultoria-chatbot/', '/consultoria-chatbot/blumenau/', '/consultoria-chatbot/florianopolis/'];
 for (const p of pages) {
   const { r, t } = await get(p);
   ok(r.status === 200, `${p} → 200 (${r.status})`);

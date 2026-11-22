@@ -15,6 +15,7 @@ const h = homePath(lang);
       <h2>{T('Site', 'Site')}</h2>
       <a href={`${h}#about`}>{T('Sobre', 'About')}</a>
       <a href={`${h}#projects`}>{T('Projetos', 'Projects')}</a>
+      {!en && <a href="/consultoria-chatbot/">Consultoria de chatbot</a>}
       <a href="/blog/">Blog</a>
       <a href={`${h}#faq`}>FAQ</a>
       <a href="/Leirisson-Souza-CV.pdf" download>{T('Currículo (PDF)', 'Résumé (PDF · PT)')}</a>

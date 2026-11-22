@@ -14,6 +14,7 @@ const h = homePath(lang);
     <li><a href={`${h}#about`}>{T('Sobre', 'About')}</a></li>
     <li><a href={`${h}#projects`}>{T('Projetos', 'Projects')}</a></li>
     <li><a href={`${h}#faq`}>FAQ</a></li>
+    {!en && <li><a href="/consultoria-chatbot/">Chatbots</a></li>}
     <li><a href="/blog/">Blog</a></li>
     <li><a href={`${h}#contact`}>{T('Contato', 'Contact')}</a></li>
   </ul>

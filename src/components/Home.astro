@@ -53,6 +53,7 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
     <li><a href="#projects">{T('Projetos', 'Projects')}</a></li>
     <li><a href="#roadmap">{T('Jornada', 'Journey')}</a></li>
     <li><a href="#faq">FAQ</a></li>
+    {!en && <li><a href="/consultoria-chatbot/">Chatbots</a></li>}
     <li><a href="/blog/">Blog</a></li>
     <li><a href="#contact">{T('Contato', 'Contact')}</a></li>
   </ul>
@@ -75,6 +76,7 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
       <div class="hero-cta">
         <a href="#contact" class="btn btn-solid">{T('Falar comigo →', 'Get in touch →')}</a>
         <a href="#projects" class="btn btn-outline">{T('◎ Ver projetos', '◎ View projects')}</a>
+        {!en && <a href="/consultoria-chatbot/" class="btn btn-outline">Consultoria de chatbot em SC →</a>}
         <a href="/Leirisson-Souza-CV.pdf" class="btn btn-outline" download>{T('↓ Currículo (PDF)', '↓ Résumé (PDF · PT)')}</a>
       </div>
     </div>
