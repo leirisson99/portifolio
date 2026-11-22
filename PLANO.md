@@ -40,9 +40,9 @@
 - [x] Lighthouse local: 99–100 em performance, acessibilidade, boas práticas e SEO; LCP 0,9 s; CLS ≈ 0
 
 ## Fase 6 — Medição
-- [ ] Search Console + Bing Webmaster
-- [ ] Analytics leve (Vercel Analytics / Plausible) com eventos nos CTAs
-- [ ] Checklist final: Rich Results Test, Lighthouse, validação OG
+- [x] Preparado: tags de verificação via env (`.env.example`), `check:live`, `LANCAMENTO.md` com o passo a passo de Search Console/Bing
+- [-] Analytics: descartado por ora (decisão do dono); Search Console traz o essencial de busca
+- [ ] Checklist final: executar `LANCAMENTO.md` após o deploy
 
 ## Ordem
 0 → 1 → 5 → 2 → 3 → 4 → 6

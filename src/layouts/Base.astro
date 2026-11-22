@@ -20,6 +20,8 @@ interface Props {
 const { lang, title, description, path, alternates, jsonLd = [] } = Astro.props;
 const canonical = new URL(path, SITE).href;
 const ogImage = new URL('/og.png', SITE).href;
+const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION;
+const bing = import.meta.env.PUBLIC_BING_VERIFICATION;
 const locale = lang === 'en' ? 'en_US' : 'pt_BR';
 ---
 <!DOCTYPE html>
@@ -31,6 +33,8 @@ const locale = lang === 'en' ? 'en_US' : 'pt_BR';
 <meta name="description" content={description}>
 <meta name="author" content="Leirisson Souza">
 <meta name="theme-color" content="#0a0a0a">
+{gsc && <meta name="google-site-verification" content={gsc}>}
+{bing && <meta name="msvalidate.01" content={bing}>}
 <link rel="canonical" href={canonical}>
 <link rel="alternate" hreflang="pt-BR" href={new URL(alternates.pt, SITE).href}>
 <link rel="alternate" hreflang="en" href={new URL(alternates.en, SITE).href}>
