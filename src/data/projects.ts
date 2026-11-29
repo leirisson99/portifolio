@@ -26,6 +26,45 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'printhelp',
+    image: '/projetos/printhelp',
+    cover: 'screenshot',
+    initials: 'PH',
+    repo: 'https://github.com/leirisson99/printHelp',
+    cardTag: 'Electron · TypeScript · React · Claude',
+    tags: ['Electron', 'TypeScript', 'React', 'Claude', 'OpenRouter', 'Zod', 'Vite', 'Vitest'],
+    pt: {
+      name: 'PrintHelp',
+      subtitle: 'Suporte com IA a partir de um Print',
+      desc: 'App de desktop em que a pessoa captura a tela com o erro, esconde o que é sigiloso e conversa com um assistente de IA sobre o problema.',
+      intro:
+        'Prova de conceito de um assistente de suporte: em vez de descrever o erro por mensagem, a pessoa captura a tela, marca o problema, pixela os dados sigilosos e pede ajuda. A IA lê a imagem e conversa sobre o que viu. Hoje funciona no Ubuntu (Wayland); a captura de área no Windows ainda está por fazer.',
+      points: [
+        'Captura no Linux Wayland pelo XDG Desktop Portal (D-Bus), com ícone na bandeja, atalho global e linha de comando.',
+        'Editor com setas, formas, texto, passos numerados e pixelado: a imagem enviada é a editada, nunca a original.',
+        'Leitura da tela por modelo com visão (Claude, via OpenRouter), com saída estruturada validada por Zod e apenas provedores sem retenção nem coleta de dados.',
+        'Assistente instruído a não inventar menus nem passos e a dizer quando não sabe, com encaminhamento opcional para o suporte humano.',
+        'Integração opcional com uma API própria de busca em materiais: resposta em stream, passo a passo, FAQ e vídeo no momento que responde à pergunta.',
+        'Electron com sandbox, contextIsolation e IPC tipado; testes automatizados com Vitest no app e no serviço.',
+      ],
+    },
+    en: {
+      name: 'PrintHelp',
+      subtitle: 'AI Support Starting from a Screenshot',
+      desc: 'Desktop app where users capture the screen showing the error, hide anything sensitive, and chat with an AI assistant about the problem.',
+      intro:
+        'A proof of concept for a support assistant: instead of describing the error in a message, the user captures the screen, marks the problem, pixelates sensitive data, and asks for help. The AI reads the image and talks about what it saw. It currently runs on Ubuntu (Wayland); area capture on Windows is still to be built.',
+      points: [
+        'Screen capture on Linux Wayland through the XDG Desktop Portal (D-Bus), with a tray icon, global shortcut, and command line.',
+        'Editor with arrows, shapes, text, numbered steps, and pixelation: the edited image is what gets sent, never the original.',
+        'Screen reading by a vision model (Claude, via OpenRouter), with Zod-validated structured output and only providers that neither retain nor collect data.',
+        'An assistant instructed not to invent menus or steps and to say when it does not know, with optional handoff to human support.',
+        'Optional integration with a custom search API over support material: streamed answers, step-by-step guides, FAQ, and the video at the moment that answers the question.',
+        'Electron with sandbox, contextIsolation, and typed IPC; automated Vitest tests for both the app and the service.',
+      ],
+    },
+  },
+  {
     slug: 'showing',
     image: '/projetos/showing',
     cover: 'screenshot',
