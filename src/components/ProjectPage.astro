@@ -38,6 +38,19 @@ const others = projects.filter((x) => x.slug !== slug);
       <p class="page-lead">{t.intro}</p>
       <h2>{T('Destaques técnicos', 'Technical highlights')}</h2>
       <ul class="modal-points">{t.points.map((pt) => <li>{pt}</li>)}</ul>
+      {p.gallery && (
+        <>
+          <h2>{T('Telas do app', 'App screens')}</h2>
+          <div class="page-gallery">
+            {p.gallery.map((g) => (
+              <figure>
+                <img src={imgSrc(g.image, 800)} srcset={imgSrcset(g.image)} sizes="(max-width: 860px) 100vw, 780px" alt={g[lang]} width="1600" height="1000" loading="lazy" decoding="async">
+                <figcaption>{g[lang]}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </>
+      )}
       <h2>{T('Tecnologias', 'Technologies')}</h2>
       <div class="modal-tags">{p.tags.map((tag) => <span>{tag}</span>)}</div>
       <div class="page-actions">
