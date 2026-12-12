@@ -28,7 +28,7 @@ export const projects: Project[] = [
   {
     slug: 'learning-studio',
     image: '/projetos/learning-studio',
-    cover: 'diagram',
+    cover: 'screenshot',
     initials: 'LS',
     repo: null,
     cardTag: 'Next.js · TypeScript · Strands Agents · SQLite',
