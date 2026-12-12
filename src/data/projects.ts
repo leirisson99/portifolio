@@ -9,6 +9,13 @@ export interface ProjectText {
   points: string[];
 }
 
+export interface GalleryShot {
+  /** Caminho-base em /public sem sufixo, como em `image` */
+  image: string;
+  pt: string;
+  en: string;
+}
+
 export interface Project {
   slug: string;
   /** Caminho-base em /public sem sufixo (gera -800.webp/-1600.webp); null = placeholder */
@@ -20,6 +27,8 @@ export interface Project {
   /** Stack curta exibida no card */
   cardTag: string;
   tags: string[];
+  /** Prints extras, mostrados na página do projeto com legenda (também serve de alt) */
+  gallery?: GalleryShot[];
   pt: ProjectText;
   en: ProjectText;
 }
@@ -33,6 +42,11 @@ export const projects: Project[] = [
     repo: null,
     cardTag: 'Next.js · TypeScript · Strands Agents · SQLite',
     tags: ['Next.js', 'TypeScript', 'Strands Agents', 'OpenRouter', 'Drizzle', 'SQLite', 'Zod', 'Vitest', 'Playwright'],
+    gallery: [
+      { image: '/projetos/learning-studio-inicio', pt: 'Início: o tema ou o link do YouTube, o tamanho da trilha e as trilhas já criadas.', en: 'Home: the topic or YouTube link, the track size, and the tracks already created.' },
+      { image: '/projetos/learning-studio-trilha', pt: 'Trilha: os tópicos em ordem, com pré-requisitos, progresso e o próximo a estudar.', en: 'Track: the topics in order, with prerequisites, progress, and the next one to study.' },
+      { image: '/projetos/learning-studio-acerto', pt: 'Acertou: o nível sobe de 1 para 2 e o vídeo segue de onde parou.', en: 'Correct answer: the level goes from 1 to 2 and the video resumes where it paused.' },
+    ],
     pt: {
       name: 'Learning Studio',
       subtitle: 'Estudo em mini-vídeos com um agente professor',

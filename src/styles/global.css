@@ -379,6 +379,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ring); outline-offs
 .page h1{font-size:clamp(36px,6vw,72px); line-height:1; margin-bottom:14px;}
 .page-sub{font-family:'JetBrains Mono',monospace; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-dim); margin-bottom:36px;}
 .page-cover{width:100%; border:1px solid var(--line); border-radius:10px; margin:0 0 40px; display:block; height:auto;}
+.page-gallery{display:grid; gap:28px; margin:0 0 40px;}
+.page-gallery figure{margin:0;}
+.page-gallery img{width:100%; border:1px solid var(--line); border-radius:10px; display:block; height:auto;}
+.page-gallery figcaption{margin-top:10px; font-size:.9rem; opacity:.75;}
 .page-lead{font-size:19px; line-height:1.7; font-weight:300; color:var(--ink); margin-bottom:36px;}
 .page h2{font-size:clamp(20px,2.4vw,26px); margin:44px 0 20px;}
 .page .modal-points{margin-bottom:10px;}
