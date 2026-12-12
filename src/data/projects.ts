@@ -26,6 +26,86 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: 'learning-studio',
+    image: '/projetos/learning-studio',
+    cover: 'diagram',
+    initials: 'LS',
+    repo: null,
+    cardTag: 'Next.js · TypeScript · Strands Agents · SQLite',
+    tags: ['Next.js', 'TypeScript', 'Strands Agents', 'OpenRouter', 'Drizzle', 'SQLite', 'Zod', 'Vitest', 'Playwright'],
+    pt: {
+      name: 'Learning Studio',
+      subtitle: 'Estudo em mini-vídeos com um agente professor',
+      desc: 'Estúdio de estudos em que um agente professor transforma um tema difícil em mini-vídeos animados, com perguntas e reforço adaptativo.',
+      intro:
+        'A pessoa informa um tema (ou um vídeo do YouTube) e o professor monta a trilha, escreve o roteiro em cenas e renderiza vídeos curtos com rabiscos animados. O vídeo pausa em perguntas ligadas às cenas; quem acerta sobe de nível, quem erra recebe reforço pelo caminho mais barato: rever a cena, ver um trecho novo ou, só com pedido e confirmação, um vídeo novo. O objetivo é aprender sem conteúdo massante.',
+      points: [
+        'Agente professor com Strands Agents SDK e modelos via OpenRouter, escolhidos por papel (professor, cenas, avaliação) em configuração.',
+        'Cenas são dados JSON validados por Zod e renderizadas em HTML/SVG animado (HyperFrames): o modelo nunca escreve HTML livre. Resposta inválida tem nova tentativa limitada.',
+        'Quiz de 5 níveis, do fácil ao difícil, com perguntas ligadas às cenas e escada de reforço que controla o custo de cada correção.',
+        'Trilha a partir de um vídeo do YouTube: lê título, capítulos e legendas e gera uma aula por trecho, fiel ao conteúdo, com link de volta ao vídeo.',
+        'Desafios de código nas aulas, executados em Docker, com revisão da solução pelo professor.',
+        'Skills do professor em arquivos de texto, que só podem usar as ferramentas declaradas. Vídeos ficam em cache, um por tópico.',
+        'Clean Architecture em camadas com portas injetadas, desenvolvimento com TDD (Vitest), banco com Drizzle + SQLite e testes de navegador no player.',
+      ],
+    },
+    en: {
+      name: 'Learning Studio',
+      subtitle: 'Studying through Mini-Videos with a Teacher Agent',
+      desc: 'A study studio where a teacher agent turns a hard topic into animated mini-videos with questions and adaptive reinforcement.',
+      intro:
+        'The user gives a topic (or a YouTube video) and the teacher builds the track, writes the script as scenes, and renders short videos with animated doodles. The video pauses on questions tied to the scenes; correct answers level up, wrong ones get reinforcement through the cheapest path first: replay the scene, watch a new excerpt, or, only on request and confirmation, a brand new video. The goal is to learn without heavy, tedious content.',
+      points: [
+        'Teacher agent built on the Strands Agents SDK, with models via OpenRouter chosen per role (teacher, scenes, grading) in configuration.',
+        'Scenes are JSON data validated by Zod and rendered as animated HTML/SVG (HyperFrames): the model never writes free-form HTML. Invalid output gets a bounded retry.',
+        'Five-level quiz, from easy to hard, with questions tied to scenes and a reinforcement ladder that controls the cost of each correction.',
+        'Tracks built from a YouTube video: reads the title, chapters, and captions and generates one lesson per part, faithful to the content, with a link back to the video.',
+        'In-lesson code challenges run in Docker, with the solution reviewed by the teacher.',
+        'Teacher skills as plain text files that can only use the tools they declare. Videos are cached, one per topic.',
+        'Layered Clean Architecture with injected ports, TDD with Vitest, Drizzle + SQLite for storage, and real-browser tests for the player.',
+      ],
+    },
+  },
+  {
+    slug: 'printhelp',
+    image: '/projetos/printhelp',
+    cover: 'screenshot',
+    initials: 'PH',
+    repo: 'https://github.com/leirisson99/printHelp',
+    cardTag: 'Electron · TypeScript · React · Claude',
+    tags: ['Electron', 'TypeScript', 'React', 'Claude', 'OpenRouter', 'Zod', 'Vite', 'Vitest'],
+    pt: {
+      name: 'PrintHelp',
+      subtitle: 'Suporte com IA a partir de um Print',
+      desc: 'App de desktop em que a pessoa captura a tela com o erro, esconde o que é sigiloso e conversa com um assistente de IA sobre o problema.',
+      intro:
+        'Prova de conceito de um assistente de suporte: em vez de descrever o erro por mensagem, a pessoa captura a tela, marca o problema, pixela os dados sigilosos e pede ajuda. A IA lê a imagem e conversa sobre o que viu. Hoje funciona no Ubuntu (Wayland); a captura de área no Windows ainda está por fazer.',
+      points: [
+        'Captura no Linux Wayland pelo XDG Desktop Portal (D-Bus), com ícone na bandeja, atalho global e linha de comando.',
+        'Editor com setas, formas, texto, passos numerados e pixelado: a imagem enviada é a editada, nunca a original.',
+        'Leitura da tela por modelo com visão (Claude, via OpenRouter), com saída estruturada validada por Zod e apenas provedores sem retenção nem coleta de dados.',
+        'Assistente instruído a não inventar menus nem passos e a dizer quando não sabe, com encaminhamento opcional para o suporte humano.',
+        'Integração opcional com uma API própria de busca em materiais: resposta em stream, passo a passo, FAQ e vídeo no momento que responde à pergunta.',
+        'Electron com sandbox, contextIsolation e IPC tipado; testes automatizados com Vitest no app e no serviço.',
+      ],
+    },
+    en: {
+      name: 'PrintHelp',
+      subtitle: 'AI Support Starting from a Screenshot',
+      desc: 'Desktop app where users capture the screen showing the error, hide anything sensitive, and chat with an AI assistant about the problem.',
+      intro:
+        'A proof of concept for a support assistant: instead of describing the error in a message, the user captures the screen, marks the problem, pixelates sensitive data, and asks for help. The AI reads the image and talks about what it saw. It currently runs on Ubuntu (Wayland); area capture on Windows is still to be built.',
+      points: [
+        'Screen capture on Linux Wayland through the XDG Desktop Portal (D-Bus), with a tray icon, global shortcut, and command line.',
+        'Editor with arrows, shapes, text, numbered steps, and pixelation: the edited image is what gets sent, never the original.',
+        'Screen reading by a vision model (Claude, via OpenRouter), with Zod-validated structured output and only providers that neither retain nor collect data.',
+        'An assistant instructed not to invent menus or steps and to say when it does not know, with optional handoff to human support.',
+        'Optional integration with a custom search API over support material: streamed answers, step-by-step guides, FAQ, and the video at the moment that answers the question.',
+        'Electron with sandbox, contextIsolation, and typed IPC; automated Vitest tests for both the app and the service.',
+      ],
+    },
+  },
+  {
     slug: 'showing',
     image: '/projetos/showing',
     cover: 'screenshot',
