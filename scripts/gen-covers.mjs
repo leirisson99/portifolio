@@ -8,17 +8,6 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 // node: [id, cx, cy, label, sub?, accent?]
 const specs = {
-  'learning-studio': {
-    nodes: [
-      ['tema', 220, 330, 'Tema ou YouTube', 'o que estudar'],
-      ['prof', 700, 330, 'Agente professor', 'Strands · OpenRouter', true],
-      ['cenas', 1220, 150, 'Cenas em JSON', 'validadas com Zod'],
-      ['vid', 1220, 330, 'Vídeo animado', 'HyperFrames · HTML/SVG'],
-      ['quiz', 700, 570, 'Quiz em 5 níveis', 'reforço adaptativo'],
-      ['db', 1220, 570, 'SQLite', 'Drizzle · cache'],
-    ],
-    edges: [['tema', 'prof'], ['prof', 'cenas'], ['cenas', 'vid'], ['prof', 'quiz'], ['quiz', 'db']],
-  },
   cobracerta: {
     nodes: [
       ['web', 260, 200, 'Next.js', 'painel de cobrança'],
@@ -98,7 +87,7 @@ function svg({ nodes, edges }, initials) {
 </svg>`;
 }
 
-const initials = { cobracerta: 'CC', convoca: 'CV', kabru: 'KB', grafy: 'GF', 'learning-studio': 'LS' };
+const initials = { cobracerta: 'CC', convoca: 'CV', kabru: 'KB', grafy: 'GF' };
 const only = process.argv[2];
 for (const [slug, spec] of Object.entries(specs)) {
   if (only && slug !== only) continue;
