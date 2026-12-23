@@ -31,11 +31,25 @@ const stack = [
 const timeline = [
   { year: '2016–2020', title: T('IFAM — Campus Coari', 'IFAM — Coari Campus'), text: T('Ensino Médio Integrado ao Técnico em Informática. Primeiro contato estruturado com lógica, redes e disciplina de estudo — base técnica que carrego até hoje.', 'Technical high school integrated with a degree in Information Technology. My first structured contact with logic, networking, and study discipline — a technical foundation I still carry today.'), tags: [] },
   { year: '2019–2025', title: T('Suporte, Infraestrutura & Automação de TI', 'IT Support, Infrastructure & Automation'), text: T('Mais de cinco anos em suporte técnico, redes e sistemas — UNOPAR, ParaísoNet e Grupo Bringel, onde evoluí de técnico a analista de sistemas, com automações em Power Automate e sustentação de ERP. Aprendi como sistemas quebram na prática: latência, disponibilidade, permissões, o operacional real. Essa vivência hoje orienta como projeto código para produção.', 'Over five years in technical support, networking, and systems — UNOPAR, ParaísoNet, and Grupo Bringel, where I grew from technician to systems analyst, building Power Automate automations and supporting an ERP. I learned how systems actually break in practice: latency, availability, permissions, real-world operations. That experience now shapes how I design code for production.'), tags: ['Windows Server', 'Active Directory', 'GLPI', 'Power Automate', T('Redes', 'Networking')] },
-  { year: '2021–2024', title: T('Tecnólogo em TI — Faculdade Wyden', 'IT Degree — Faculdade Wyden'), text: T('Transição formal de infraestrutura para desenvolvimento de software.', 'Formal transition from infrastructure to software development.'), tags: ['Java', 'SQL', T('Engenharia de Software', 'Software Engineering')] },
+  { year: '2021–2024', title: T('Análise e Desenvolvimento de Sistemas', 'Systems Analysis and Development'), text: T('Formação em Análise e Desenvolvimento de Sistemas — a base formal de engenharia de software por trás dos sistemas que construo e sustento.', 'Degree in Systems Analysis and Development — the formal software engineering foundation behind the systems I build and support.'), tags: ['Java', 'SQL', T('Engenharia de Software', 'Software Engineering')] },
   { year: '2024–2026', title: T('Desenvolvedor / Analista de Automação — Compulab | C-LAB (SJAM)', 'Developer / Automation Analyst — Compulab | C-LAB (SJAM)'), text: T('Automação e integração de sistemas para a Justiça Federal do Amazonas. Atendimento inteligente via WhatsApp com n8n, LLMs e a API do GLPI, que reduziu a abertura de chamados de horas para segundos; assistente processual sobre a API DataJud com resumos gerados por IA; sistema de ponto eletrônico; e padronização de ambientes Linux, Windows e macOS em mais de 100 estações.', 'Automation and systems integration for the Federal Court of Amazonas. Intelligent WhatsApp support with n8n, LLMs, and the GLPI API, which cut ticket opening time from hours to seconds; a case-tracking assistant on the DataJud API with AI-generated summaries; an electronic time-clock system; and standardization of Linux, Windows, and macOS environments across 100+ workstations.'), tags: ['Node.js', 'Python', 'n8n', 'LLMs', 'GLPI', 'DataJud'] },
-  { year: '2025–2026', title: T('Pós-graduação — IA Aplicada · UNIPDS', 'Postgraduate — Applied AI · UNIPDS'), text: T('Engenharia de Software com foco em IA Aplicada, concluída recentemente. Aprofundei fundamentos para construir sistemas que incorporam IA de forma responsável, testável e auditável.', 'Software Engineering focused on Applied AI, recently completed. I deepened the fundamentals to build systems that incorporate AI responsibly, testably, and auditably.'), tags: [T('Agentes', 'Agents'), 'RAG', 'MCP', 'LangGraph'] },
-  { year: T('Agora', 'Now'), title: T('Desenvolvedor web — SCI Sistemas Contábeis', 'Web Developer — SCI Sistemas Contábeis'), text: T('Desde outubro de 2026 como desenvolvedor web, em Blumenau (SC). Em paralelo, sigo construindo produtos próprios de ponta a ponta e estudando fine-tuning (QLoRA) e Model Context Protocol (MCP).', 'Since October 2026 as a web developer in Blumenau, SC. On the side, I keep building end-to-end products of my own and studying fine-tuning (QLoRA) and the Model Context Protocol (MCP).'), tags: [] },
+  { year: T('2025–agora', '2025–now'), title: T('Pós-graduação em andamento — Engenharia de Software com IA Aplicada · UNIPDS/Anhanguera', 'Postgraduate in progress — Software Engineering with Applied AI · UNIPDS/Anhanguera'), text: T('Pós-graduação em andamento em Engenharia de Software com IA Aplicada (UNIPDS/Anhanguera): fundamentos para construir sistemas que incorporam IA de forma responsável, testável e auditável.', 'Postgraduate degree in progress in Software Engineering with Applied AI (UNIPDS/Anhanguera): fundamentals for building systems that incorporate AI responsibly, testably, and auditably.'), tags: [T('Agentes', 'Agents'), 'RAG', 'MCP', 'LangGraph'] },
+  { year: T('Agora', 'Now'), title: T('Desenvolvedor web — SCI Sistemas Contábeis', 'Web Developer — SCI Sistemas Contábeis'), text: T('Desde outubro de 2026 como desenvolvedor web, em Blumenau (SC), atendendo clientes de forma remota em todo o Brasil. Em paralelo, sigo construindo produtos próprios de ponta a ponta e estudando fine-tuning (QLoRA) e Model Context Protocol (MCP).', 'Since October 2026 as a web developer based in Blumenau, SC, serving clients remotely across Brazil. On the side, I keep building end-to-end products of my own and studying fine-tuning (QLoRA) and the Model Context Protocol (MCP).'), tags: [] },
 ];
+
+
+const services = [
+  { title: T('Estabilização de sistema vibe-coded', 'Stabilizing your vibe-coded system'), text: T('Seu sistema feito com IA funciona — eu faço ele continuar funcionando. Auditoria de segurança e vazamento de dados, backup, deploy e monitoramento para rodar 24/7, corrigindo os pontos de quebra sem reconstruir o que já funciona.', 'Your AI-built system works — I make sure it keeps working. Security and data-leak audit, backups, deploy and monitoring to run 24/7, fixing the breaking points without rebuilding what already works.') },
+  { title: T('IA dentro do seu sistema, com guardrails', 'AI inside your system, with guardrails'), text: T('Agente de atendimento e automações em que o sistema decide preço, prazo e regra — e o modelo apenas conversa. Tudo registrado e auditável, sem o agente prometer o que não deve.', 'Support agents and automations where the system decides price, deadlines and rules — and the model only talks. Everything logged and auditable, with no agent promising what it should not.') },
+  { title: T('Suporte, evolução mensal e consultoria vibe code', 'Monthly support, evolution and vibe-code consulting'), text: T('Melhorias contínuas, novas telas e integrações, e alguém para chamar quando travar. Também consultoria para quem ainda vai construir com vibe code: arquitetura certa desde o início, para não pagar o retrabalho depois.', 'Continuous improvements, new screens and integrations, and someone to call when it breaks. Plus consulting for those about to build with vibe code: the right architecture from day one, so you do not pay for rework later.') },
+];
+const howItWorks = [
+  T('Diagnóstico gratuito (30 min): os 3 maiores riscos do seu sistema e o plano de correção.', 'Free diagnosis (30 min): the 3 biggest risks in your system and the fix plan.'),
+  T('Proposta com escopo e prazo fechados, a partir do diagnóstico — sem preço chutado antes de ver o sistema.', 'Proposal with fixed scope and timeline, based on the diagnosis — no guessed price before seeing the system.'),
+  T('Estabilização: correções prioritárias de segurança, backup, deploy e monitoramento.', 'Stabilization: priority fixes for security, backups, deploy and monitoring.'),
+  T('Suporte e evolução mensal: o sistema segue seguro, estável e melhorando.', 'Monthly support and evolution: your system stays secure, stable and improving.'),
+];
+const whatsappDiag = 'https://wa.me/5592993129862?text=' + encodeURIComponent(T('Olá, Leirisson! Quero o diagnóstico gratuito do meu sistema feito com IA.', 'Hi Leirisson! I would like the free diagnosis of my AI-built system.'));
 
 // JSON entregue ao script do modal, já no idioma da página
 const modalData = Object.fromEntries(
@@ -49,6 +63,7 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
   <ul class="nav-links" id="nav-links">
     <li><a href="#home">{T('Início', 'Home')}</a></li>
     <li><a href="#about">{T('Sobre', 'About')}</a></li>
+    <li><a href="#services">{T('Serviços', 'Services')}</a></li>
     <li><a href="#stack">Stack</a></li>
     <li><a href="#projects">{T('Projetos', 'Projects')}</a></li>
     <li><a href="#roadmap">{T('Jornada', 'Journey')}</a></li>
@@ -65,18 +80,19 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
   <canvas id="constellation" class="hero-canvas" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <div class="hero-copy">
-      <div class="hero-badge reveal-blur"><span class="dot"></span><span>{T('Disponível para novos projetos', 'Available for new projects')}</span></div>
+      <div class="hero-badge reveal-blur"><span class="dot"></span><span>{T('Diagnóstico gratuito para sistemas feitos com IA', 'Free diagnosis for AI-built systems')}</span></div>
       <h1>LEIRISSON<br>SOUZA</h1>
       <p set:html={en
-        ? 'I build APIs, automations, and AI-powered systems &mdash; from technical spec to deploy. I have roots in infrastructure, which makes me design systems thinking about how they run in <b>production</b>, not just how they work on my machine.'
-        : 'Construo APIs, automações e sistemas com IA — do spec técnico ao deploy. Tenho raiz em infraestrutura, o que me faz projetar sistemas pensando em como rodam em <b>produção</b>, não apenas em como funcionam no meu computador.'} />
+        ? 'Your AI-built system works. I make sure it <b>keeps working</b> &mdash; secure, stable and evolving, 24/7. Stabilization, support and consulting for vibe-coded systems and companies putting AI into their systems.'
+        : 'Seu sistema feito com IA funciona. Eu faço ele <b>continuar funcionando</b> — seguro, estável e evoluindo, 24/7. Estabilização, suporte e consultoria para sistemas vibe-coded e empresas colocando IA nos seus sistemas.'} />
+      <p>{T('Leirisson Souza, desenvolvedor full stack, formado em Análise e Desenvolvimento de Sistemas e pós-graduando em Engenharia de Software com IA Aplicada (UNIPDS/Anhanguera). Experiência como programador e em suporte de TI: sei construir o sistema e sei o que acontece quando ele quebra em produção. Base em Blumenau/SC, atendimento remoto para todo o Brasil.', 'Leirisson Souza, full-stack developer with a degree in Systems Analysis and Development and a postgraduate degree in progress in Software Engineering with Applied AI (UNIPDS/Anhanguera). Experience as a programmer and in IT support: I know how to build the system and what happens when it breaks in production. Based in Blumenau/SC, serving clients remotely across Brazil.')}</p>
       <div class="hero-proof" set:html={en
         ? '<b>At the Federal Court of Amazonas</b>, I built an LLM-powered WhatsApp assistant that cut ticket opening time from hours to seconds.'
         : '<b>Na Justiça Federal do Amazonas</b>, construí um atendimento com LLM via WhatsApp que reduziu a abertura de chamados de horas para segundos.'} />
       <div class="hero-cta">
-        <a href="#contact" class="btn btn-solid">{T('Falar comigo →', 'Get in touch →')}</a>
-        <a href="#projects" class="btn btn-outline">{T('◎ Ver projetos', '◎ View projects')}</a>
-        {!en && <a href="/consultoria-chatbot/" class="btn btn-outline">Consultoria de chatbot em SC →</a>}
+        <a href={whatsappDiag} target="_blank" rel="noopener noreferrer" class="btn btn-solid">{T('Pedir diagnóstico gratuito →', 'Request a free diagnosis →')}</a>
+        <a href="#services" class="btn btn-outline">{T('◎ Ver serviços', '◎ View services')}</a>
+        <a href="#projects" class="btn btn-outline">{T('Ver projetos', 'View projects')}</a>
         <a href="/Leirisson-Souza-CV.pdf" class="btn btn-outline" download>{T('↓ Currículo (PDF)', '↓ Résumé (PDF · PT)')}</a>
       </div>
     </div>
@@ -98,23 +114,45 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
 <section class="section" id="about">
   <div class="wrap about-grid">
     <div class="reveal">
-      <div class="about-name">Leirisson Souza<b>{T('Desenvolvedor Backend & IA Aplicada · Consultor de TI', 'Backend Developer & Applied AI · IT Consultant')}</b></div>
+      <div class="about-name">Leirisson Souza<b>{T('Desenvolvedor Full Stack · IA Aplicada · Suporte e estabilização de sistemas', 'Full-Stack Developer · Applied AI · Systems support and stabilization')}</b></div>
     </div>
     <div class="reveal">
       <div class="section-tag">[001]</div>
       <h2 class="about-lead" set:html={en
-        ? 'I&rsquo;m a backend developer focused on applied AI &mdash; LLMs, agents, and systems that need to <b>actually run</b>.'
-        : 'Sou desenvolvedor backend com foco em IA aplicada — LLMs, agentes e sistemas que precisam <b>rodar de verdade</b>.'} />
-      <p>{T('Sou desenvolvedor backend e, desde outubro de 2026, desenvolvedor web na SCI Sistemas Contábeis, em Blumenau (SC). Minha trajetória começou em suporte e infraestrutura (UNOPAR, ParaísoNet, Grupo Bringel), passou pela automação e IA na Justiça Federal do Amazonas (SJAM) e hoje está focada em construir sistemas que integram LLMs de forma prática e auditável.', 'I’m a backend developer and, since October 2026, a web developer at SCI Sistemas Contábeis in Blumenau, SC. My path started in support and infrastructure (UNOPAR, ParaísoNet, Grupo Bringel), moved through automation and AI at the Federal Court of Amazonas (SJAM), and is now focused on building systems that integrate LLMs in a practical, auditable way.')}</p>
-      <p>{T('Desenvolvo produtos próprios de ponta a ponta — SaaS de cobrança, gestão de licenças empresariais, plataforma de recrutamento com IA, treino de dicção com feedback de LLM. Concluí recentemente a pós-graduação em Engenharia de Software com foco em IA Aplicada (UNIPDS) e valorizo transparência direta, código testável e aprendizado contínuo mais que qualquer framework da moda.', 'I build my own products end-to-end — billing SaaS, enterprise license management, an AI-powered recruitment platform, dictation training with LLM feedback. I recently completed a postgraduate degree in Software Engineering focused on Applied AI (UNIPDS), and I value direct transparency, testable code, and continuous learning more than any trendy framework.')}</p>
+        ? 'I&rsquo;m a full-stack developer focused on applied AI &mdash; and on systems that need to <b>actually run</b>, safely, every day.'
+        : 'Sou desenvolvedor full stack com foco em IA aplicada — e em sistemas que precisam <b>rodar de verdade</b>, com segurança, todos os dias.'} />
+      <p>{T('Sou desenvolvedor full stack e, desde outubro de 2026, desenvolvedor web na SCI Sistemas Contábeis, em Blumenau (SC), atendendo clientes remotamente em todo o Brasil. Minha trajetória começou em suporte e infraestrutura (UNOPAR, ParaísoNet, Grupo Bringel), passou pela automação e IA na Justiça Federal do Amazonas (SJAM) e hoje está focada em construir sistemas que integram LLMs de forma prática e auditável.', 'I’m a full-stack developer and, since October 2026, a web developer at SCI Sistemas Contábeis in Blumenau, SC, serving clients remotely across Brazil. My path started in support and infrastructure (UNOPAR, ParaísoNet, Grupo Bringel), moved through automation and AI at the Federal Court of Amazonas (SJAM), and is now focused on building systems that integrate LLMs in a practical, auditable way.')}</p>
+      <p>{T('Desenvolvo produtos próprios de ponta a ponta — SaaS de cobrança, gestão de licenças empresariais, plataforma de recrutamento com IA, treino de dicção com feedback de LLM. Sou formado em Análise e Desenvolvimento de Sistemas, estou fazendo pós-graduação em Engenharia de Software com IA Aplicada (UNIPDS/Anhanguera) e valorizo transparência direta, código testável e aprendizado contínuo mais que qualquer framework da moda.', 'I build my own products end-to-end — billing SaaS, enterprise license management, an AI-powered recruitment platform, dictation training with LLM feedback. I hold a degree in Systems Analysis and Development, I am pursuing a postgraduate degree in Software Engineering with Applied AI (UNIPDS/Anhanguera), and I value direct transparency, testable code, and continuous learning more than any trendy framework.')}</p>
       <a href="#contact" class="read-more">{T('Versão completa →', 'Full version →')}</a>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="section-tag reveal">[002]</div>
+    <h2 class="section-title reveal">{T('Serviços', 'Services')}</h2>
+    <p class="stack-legend reveal">{T('Para quem construiu o sistema com IA/vibe code — ou quer colocar IA no sistema da empresa — e precisa que ele rode seguro e estável em produção.', 'For those who built their system with AI/vibe code — or want AI inside their company system — and need it running securely and stably in production.')}</p>
+    {services.map((svc, i) => (
+      <div class="stack-cat reveal">
+        <div class="stack-cat-head"><span class="stack-num mono">{String(i + 1).padStart(2, '0')}</span><h3>{svc.title}</h3></div>
+        <p>{svc.text}</p>
+      </div>
+    ))}
+    <div class="stack-cat reveal">
+      <div class="stack-cat-head"><span class="stack-num mono">→</span><h3>{T('Como funciona', 'How it works')}</h3></div>
+      <ol>
+        {howItWorks.map((step) => <li>{step}</li>)}
+      </ol>
+      <p><a href={whatsappDiag} target="_blank" rel="noopener noreferrer" class="btn btn-solid">{T('Pedir diagnóstico gratuito →', 'Request a free diagnosis →')}</a></p>
     </div>
   </div>
 </section>
 
 <section class="section" id="stack">
   <div class="wrap">
-    <div class="section-tag reveal">[002]</div>
+    <div class="section-tag reveal">[003]</div>
     <h2 class="section-title reveal">Stack</h2>
     <p class="stack-legend reveal">{T('O número indica em quantos projetos do portfólio a tecnologia é usada.', 'The number shows how many portfolio projects use each technology.')}</p>
     {stack.map((cat, i) => (
@@ -144,7 +182,7 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
   <div class="projects-viewport" id="projects-viewport">
   <div class="project-gallery reveal-group" id="project-gallery">
     <div class="projects-info reveal">
-      <div class="section-tag">[003]</div>
+      <div class="section-tag">[004]</div>
       <h2 class="section-title">{T('Projetos', 'Projects')}</h2>
       <p class="projects-lead">{T('Uma seleção de produtos e experimentos construídos do zero — do spec técnico ao deploy.', 'A selection of products and experiments built from scratch — from technical spec to deploy.')}</p>
       <div class="gallery-hint">
@@ -207,7 +245,7 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
 
 <section class="section" id="roadmap">
   <div class="wrap">
-    <div class="section-tag reveal">[004]</div>
+    <div class="section-tag reveal">[005]</div>
     <h2 class="section-title reveal">{T('Jornada', 'Journey')}</h2>
     <p class="roadmap-lead reveal">{T('O caminho de infraestrutura até desenvolvimento e IA aplicada — e o que aprendi em cada etapa.', 'The path from infrastructure to development and applied AI — and what I learned along the way.')}</p>
     <div class="timeline">
@@ -227,15 +265,15 @@ const sparkPath = 'M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z';
   </div>
 </section>
 
-<Faq lang={lang} tag="[005]" />
+<Faq lang={lang} tag="[006]" />
 
 <div class="marquee-wrap" aria-hidden="true"><div class="marquee">{marquee.map((v) => <span>{v}</span>)}</div></div>
 
 <section class="section" id="contact">
   <div class="wrap contact-inner">
-    <div class="section-tag reveal">[006]</div>
+    <div class="section-tag reveal">[007]</div>
     <h2 class="contact-title reveal">{T('Contato', 'Contact')}</h2>
-    <p class="contact-sub reveal">{T('Aberto para novos projetos, vagas backend/IA ou consultoria em automação.', 'Open to new projects, backend/AI roles, or automation consulting.')}</p>
+    <p class="contact-sub reveal">{T('Peça o diagnóstico gratuito do seu sistema: em 30 minutos você sai com os 3 maiores riscos e o plano de correção. Base em Blumenau/SC, atendimento remoto para todo o Brasil.', 'Request the free diagnosis of your system: in 30 minutes you get the 3 biggest risks and the fix plan. Based in Blumenau/SC, serving clients remotely across Brazil.')}</p>
     <p class="contact-sub reveal">{T('Respondo em até 24h. WhatsApp costuma ser mais rápido.', 'I reply within 24h. WhatsApp is usually faster.')}</p>
     <div class="contact-rows reveal-group">
       <div class="contact-row reveal"><span class="contact-label mono">{T('Enviar um e-mail', 'Send an email')}</span><a href="mailto:leirisson.ti@hotmail.com" class="contact-value">leirisson.ti@hotmail.com</a></div>
